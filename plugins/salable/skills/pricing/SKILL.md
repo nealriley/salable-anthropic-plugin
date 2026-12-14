@@ -23,3 +23,5 @@ For an open-ended monetisation question, compare offers at two workloads before 
 For individual fixed subscriptions, map the feature to a separate grant and compare two logins. Read `${CLAUDE_PLUGIN_ROOT}/references/personal-plan.md`.
 
 When comparing intervals or currencies, check each first invoice and renewal independently. Read `${CLAUDE_PLUGIN_ROOT}/references/cadence.md`.
+
+For tiers, trials and add-ons, confirm exclusivity and initial payment behaviour. Read `${CLAUDE_PLUGIN_ROOT}/references/trials.md`.

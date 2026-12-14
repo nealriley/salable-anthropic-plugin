@@ -43,6 +43,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-19` | [Read the current offer](docs/lessons/19-catalogue.md) | Recognise an empty result and a partial result |
 | `lesson-20` | [Review an exact proposal](docs/lessons/20-approval.md) | Distinguish a selection from approval |
 | `lesson-21` | [Provision one approved test offer](docs/lessons/21-test-offer.md) | Verify £10 monthly and csv_export |
+| `lesson-22` | [Keep a narrow edit narrow](docs/lessons/22-updates.md) | Retain the annual price, grants and trial |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

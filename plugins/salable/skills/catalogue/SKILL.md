@@ -18,3 +18,5 @@ When the request is ambiguous, spans domains or proposes changes, read `${CLAUDE
 For requested changes present a draft for review. Stop and wait for explicit approval of that exact draft before any write. Read `${CLAUDE_PLUGIN_ROOT}/references/proposal.md`.
 
 If the developer asks to apply a new offer, check the approved sequence and readback requirements before touching the catalogue. Read `${CLAUDE_PLUGIN_ROOT}/references/provision.md`.
+
+For existing offers, compare the complete baseline and draft, including nested IDs. Read `${CLAUDE_PLUGIN_ROOT}/references/updates.md`.

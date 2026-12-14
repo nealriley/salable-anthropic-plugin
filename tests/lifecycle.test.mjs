@@ -46,3 +46,25 @@ test('a lost acknowledgement reuses the job identity', () => {
   assert.notDeepEqual(completedExports({...job,owner:'another'}).headers,sent.headers)
   for (const count of [0,-1,1.5]) assert.throws(() => completedExports({...job,count}))
 })
+
+import { debitExport } from '../examples/reports/tokens.mjs'
+
+test('two concurrent jobs compete for one credit and replay does not reauthorise work', async () => {
+  let balance = 1
+  const accepted = new Set()
+  const fakeService = async ({headers,body}) => {
+    const key = headers['Idempotency-Key']
+    if (accepted.has(key)) return new Response(null,{status:204,headers:{'Idempotent-Replayed':'true'}})
+    if (balance < body.amount) return new Response(null,{status:422})
+    balance -= body.amount
+    accepted.add(key)
+    return new Response(null,{status:204})
+  }
+  const job = {owner:'alex',amount:1,jobId:'one'}
+  const outcomes = await Promise.all([debitExport(job,fakeService),debitExport({...job,jobId:'two'},fakeService)])
+  assert.deepEqual(outcomes,['debited','insufficient'])
+  assert.equal(await debitExport(job,fakeService),'check-fulfilment')
+  assert.equal(balance,0)
+  assert.equal(await debitExport(job,async()=>({status:409})),'reconcile')
+  await assert.rejects(debitExport(job,async()=>({status:500})))
+})

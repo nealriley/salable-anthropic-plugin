@@ -29,3 +29,31 @@ test('two authenticated users can view the report', async t => {
     assert.equal((await request('/export.csv',user)).status,200)
   }
 })
+
+import { billing } from '../examples/reports/salable.mjs'
+
+const config = { SALABLE_API_KEY: 'sk_test_fake', SALABLE_PLAN_ID: 'plan_fake' }
+
+test('only a same-origin authenticated POST can start a checkout for its own identity', async t => {
+  const calls = []
+  const request = await start(t,billing(config, async (url,opts) => {
+    calls.push({url, ...JSON.parse(opts.body)})
+    return Response.json({ data: {url: 'https://checkout.stripe.com/c/pay/cs_test_fake'} })
+  }))
+  const post = { method:'POST', body: JSON.stringify({ owner:'sam_demo',planId:'other' }) }
+  assert.equal((await request('/checkout',null,post)).status,401)
+  assert.equal((await request('/checkout',alex,{...post,headers:{origin:'https://other.invalid'}})).status,403)
+  assert.equal((await request('/checkout',alex,post)).status,303)
+  assert.equal(calls.length,1)
+  const [c] = calls
+  assert.equal(c.url,'https://salable.app/api/checkout')
+  assert.deepEqual([c.planId,c.owner,c.grantee,c.interval,c.intervalCount,c.currency],
+    ['plan_fake','alex_demo','alex_demo','month',1,'GBP'])
+})
+
+test('wrong mode and foreign redirects fail closed', async () => {
+  assert.throws(() => billing({...config,SALABLE_API_KEY:'unexpected'}))
+  for(const url of ['https://other.invalid/','https://checkout.stripe.com/c/pay/cs_live_fake']) {
+    await assert.rejects(billing(config,async () => Response.json({data:{url}})).checkout('sam_demo'))
+  }
+})

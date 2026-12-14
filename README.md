@@ -46,6 +46,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-22` | [Keep a narrow edit narrow](docs/lessons/22-updates.md) | Retain the annual price, grants and trial |
 | `lesson-23` | [Recover from an ambiguous save](docs/lessons/23-recovery.md) | Distinguish a timeout from a rejected write |
 | `lesson-24` | [Give Alex and Sam a real endpoint](docs/lessons/24-reporting-app.md) | Observe CSV access before payment is introduced |
+| `lesson-25` | [Start checkout as the signed-in buyer](docs/lessons/25-checkout.md) | Reject forged owner and plan values |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

@@ -4,7 +4,17 @@
 
 What should Claude ask before it starts writing code? We'll build a plugin around that question, then follow the feature from a pricing decision to a protected download.
 
-**Here to use the plugin?** This checkpoint contains a minimal local package. Follow Lessons 02–03 to load the pricing Skill in Claude Code. No Salable account is needed.
+## Try the local package
+
+With Git, Node.js 22.16+ and Claude Code (tested on 2.1.339), run `sh scripts/install-check.sh` from the repository root. This uses a disposable profile. For a personal install, review the package first, then run the following in the shell.
+
+```sh
+claude plugin marketplace add "$PWD"
+claude plugin install salable@salable-lessons
+claude plugin details salable@salable-lessons
+```
+
+Start a new Claude Code session in a sample app and select pricing from the slash menu. Ask who should receive CSV access for £10 per month. No Salable account is needed for design advice. Avoid enabling another plugin named salable in the same profile.
 
 ## Follow the build
 
@@ -19,6 +29,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-05` | [Load the catalogue model on demand](docs/lessons/05-references.md) | Explain two prices for one grant |
 | `lesson-06` | [Separate access from pricing](docs/lessons/06-access.md) | Distinguish a seat from a purchase |
 | `lesson-07` | [Ask once and keep the answer](docs/lessons/07-interaction.md) | Resolve duplicate plan names |
+| `lesson-08` | [Install the plugin from a local marketplace](docs/lessons/08-marketplace.md) | Rehearse installation and updates |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

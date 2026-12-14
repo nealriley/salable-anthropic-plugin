@@ -1,0 +1,19 @@
+{
+  "name": "salable-lessons",
+  "owner": {
+    "name": "Salable"
+  },
+  "metadata": {
+    "description": "Learn to design and test pricing and access using Salable in Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "salable",
+      "source": "./plugins/salable",
+      "description": "Design Salable offers and check who can use a feature.",
+      "author": {
+        "name": "Salable"
+      }
+    }
+  ]
+}

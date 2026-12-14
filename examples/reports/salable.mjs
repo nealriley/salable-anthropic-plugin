@@ -28,7 +28,8 @@ export function billing({ SALABLE_API_KEY: key, SALABLE_PLAN_ID: planId }, send 
       })
       if (!response.ok) throw Error('Checkout unavailable')
       const location = new URL((await response.json()).data.url)
-      if (location.origin !== 'https://checkout.stripe.com' || !location.pathname.startsWith('/c/pay/cs_test_')) {
+      if (location.origin !== 'https://checkout.stripe.com' || location.username || location.password ||
+          !/^\/[cg]\/pay\/cs_test_[A-Za-z0-9]+\/?$/.test(location.pathname)) {
         throw Error('Expected a Stripe test checkout')
       }
       return location.href

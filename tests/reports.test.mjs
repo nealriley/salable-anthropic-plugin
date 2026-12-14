@@ -51,9 +51,27 @@ test('only a same-origin authenticated POST can start a checkout for its own ide
     ['plan_fake','alex_demo','alex_demo','month',1,'GBP'])
 })
 
+test('Quick Checkout redirects preserve the fragment on both supported Stripe test paths', async t => {
+  for (const prefix of ['c','g']) {
+    const url = 'https://checkout.stripe.com/'+prefix+'/pay/cs_test_fake#example'
+    const request = await start(t, billing(config, async endpoint => {
+      assert.equal(endpoint, 'https://salable.app/api/checkout')
+      return Response.json({ data: { url } })
+    }))
+    const response = await request('/checkout', alex, { method: 'POST' })
+    assert.equal(response.status, 303)
+    assert.equal(response.headers.get('location'), url)
+  }
+})
+
 test('wrong mode and foreign redirects fail closed', async () => {
   assert.throws(() => billing({...config,SALABLE_API_KEY:'unexpected'}))
-  for(const url of ['https://other.invalid/','https://checkout.stripe.com/c/pay/cs_live_fake']) {
+  for(const url of [
+    'https://other.invalid/g/pay/cs_test_fake','https://checkout.stripe.com/c/pay/cs_live_fake',
+    'https://checkout.stripe.com/g/pay/cs_live_fake','https://checkout.stripe.com/g/pay/cs_test_',
+    'https://checkout.stripe.com/g/pay/cs_test_fake/extra','http://checkout.stripe.com/g/pay/cs_test_fake',
+    'https://unexpected@checkout.stripe.com/g/pay/cs_test_fake'
+  ]) {
     await assert.rejects(billing(config,async () => Response.json({data:{url}})).checkout('sam_demo'))
   }
 })

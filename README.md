@@ -4,7 +4,7 @@
 
 What should Claude ask before it starts writing code? We'll build a plugin around that question, then follow the feature from a pricing decision to a protected download.
 
-**Here to use the plugin?** This first checkpoint is a design exercise. There is no installable package yet. You can complete it without a Claude or Salable account.
+**Here to use the plugin?** This checkpoint contains a minimal local package. Follow Lesson 02 to load it in Claude Code. No Salable account is needed.
 
 ## Follow the build
 
@@ -13,6 +13,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | Checkpoint | Lesson | What you can check |
 | --- | --- | --- |
 | `lesson-01` | [Who gets the download?](docs/lessons/01-the-problem.md) | Decide whether two people on the same team should both get access. |
+| `lesson-02` | [Load an empty plugin](docs/lessons/02-minimal-plugin.md) | Separate discovery from behaviour |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

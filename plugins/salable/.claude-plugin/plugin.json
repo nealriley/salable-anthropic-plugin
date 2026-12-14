@@ -1,0 +1,8 @@
+{
+  "name": "salable",
+  "version": "0.1.0",
+  "description": "Design Salable pricing and access for your application in Claude Code.",
+  "author": {
+    "name": "Salable"
+  }
+}

@@ -15,6 +15,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-01` | [Who gets the download?](docs/lessons/01-the-problem.md) | Decide whether two people on the same team should both get access. |
 | `lesson-02` | [Load an empty plugin](docs/lessons/02-minimal-plugin.md) | Separate discovery from behaviour |
 | `lesson-03` | [Teach Claude the first question](docs/lessons/03-pricing-skill.md) | Discover one Skill |
+| `lesson-04` | [Measure what the Skill adds](docs/lessons/04-baseline.md) | Separate discovery from answer quality |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

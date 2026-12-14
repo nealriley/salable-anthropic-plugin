@@ -34,3 +34,15 @@ test('only the payer can prepare a change and ambiguous cancellation is rejected
     assert.deepEqual(act({...replace,proration:'none'}).body.items,[{action:'replace',planId:'starter',newPlanId}])
   }
 })
+
+import { completedExports } from '../examples/reports/usage.mjs'
+
+test('a lost acknowledgement reuses the job identity', () => {
+  const job = {owner:'workspace',jobId:'job1',count:4}
+  const sent = completedExports(job)
+  assert.deepEqual(sent.body,{owner:'workspace',meterSlug:'exports',increment:4})
+  assert.deepEqual(completedExports({...job}),sent)
+  assert.notDeepEqual(completedExports({...job,jobId:'job2'}).headers,sent.headers)
+  assert.notDeepEqual(completedExports({...job,owner:'another'}).headers,sent.headers)
+  for (const count of [0,-1,1.5]) assert.throws(() => completedExports({...job,count}))
+})

@@ -50,6 +50,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-26` | [Protect the file on the server](docs/lessons/26-export.md) | Compare a direct download under two identities |
 | `lesson-27` | [Replace an editor at capacity](docs/lessons/27-seats.md) | Reject a sixth member and cross-workspace edits |
 | `lesson-28` | [Manage an existing subscriber](docs/lessons/28-subscription.md) | Choose proration and cancellation timing |
+| `lesson-29` | [Count a completed export once](docs/lessons/29-usage.md) | Reuse the job identity after a lost response |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

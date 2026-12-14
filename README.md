@@ -48,6 +48,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-24` | [Give Alex and Sam a real endpoint](docs/lessons/24-reporting-app.md) | Observe CSV access before payment is introduced |
 | `lesson-25` | [Start checkout as the signed-in buyer](docs/lessons/25-checkout.md) | Reject forged owner and plan values |
 | `lesson-26` | [Protect the file on the server](docs/lessons/26-export.md) | Compare a direct download under two identities |
+| `lesson-27` | [Replace an editor at capacity](docs/lessons/27-seats.md) | Reject a sixth member and cross-workspace edits |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

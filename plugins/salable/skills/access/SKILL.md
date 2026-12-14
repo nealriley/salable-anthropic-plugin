@@ -21,3 +21,5 @@ For a fixed team fee and named seats, read `${CLAUDE_PLUGIN_ROOT}/references/fix
 Use GET /api/entitlements/check with granteeId and the intended owner. Match data.entitlements by type entitlement and value, never a matching token or meter. Fresh active grants can include a grace period or a null perpetual expiry. Check policy before expiring one locally. Distinguish 404 from service failure and fail closed on unknowns. Verify signatures when relying on preserved results, scope caches by mode, owner and beneficiary, and invalidate on revocation.
 
 [Check entitlements](https://salable.app/docs/check-entitlements)
+
+For seat assignment, group edits or replacement at capacity, inspect the complete roster first. Read `${CLAUDE_PLUGIN_ROOT}/references/roster.md`.

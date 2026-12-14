@@ -10,7 +10,7 @@
     {
       "name": "salable",
       "source": "./plugins/salable",
-      "description": "Design Salable offers and check who can use a feature.",
+      "description": "Design and review Salable offers, integrate checkout and access, and diagnose billing in Claude Code.",
       "author": {
         "name": "Salable"
       }

@@ -1,7 +1,7 @@
 {
   "name": "salable",
-  "version": "0.1.0",
-  "description": "Design Salable pricing and access for your application in Claude Code.",
+  "version": "0.2.0-rc.1",
+  "description": "Design and review Salable offers, integrate checkout and access, and diagnose billing in Claude Code.",
   "author": {
     "name": "Salable"
   }

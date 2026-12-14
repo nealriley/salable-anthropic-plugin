@@ -4,6 +4,25 @@
 
 What should Claude ask before it starts writing code? We'll build a plugin around that question, then follow the feature from a pricing decision to a protected download.
 
+**Local release candidate 0.2.0-rc.1** · [What changed](CHANGELOG.md) · [Skill design](docs/decisions/skill-boundaries.md) · [Contribute](CONTRIBUTING.md)
+
+**Learning to build plugins?** Start at [Lesson 01](docs/lessons/01-the-problem.md) and follow the tagged commits. **Integrating Salable?** Choose one task below. The catalogue write path and paid checkout still need an authenticated purchase rehearsal. This package is for local testing in Claude Code.
+
+## Choose a task
+
+| Skill | Try asking |
+| --- | --- |
+| `/salable:pricing` | How would five named editors cost £49 total per month? |
+| `/salable:access` | Two colleagues share a workspace. Why can only one export? |
+| `/salable:catalogue` | Show the current Pro offer and identify missing information. No changes. |
+| `/salable:checkout` | Where should this signed-in app start a personal checkout? |
+| `/salable:subscriptions` | How can I change new prices while preserving current subscribers? |
+| `/salable:usage` | Which export event should count if the user retries? |
+| `/salable:tokens` | How do two simultaneous jobs compete for the last credit? |
+| `/salable:webhooks` | How should my app recognise a repeated delivery? |
+
+These are the names registered in Claude Code 2.1.339. Check the menu for your installation. Use only the intended Test Mode workspace for connected requests. The hosted server exposes real mutations. Never grant blanket permissions.
+
 ## Try the local package
 
 With Git, Node.js 22.16+ and Claude Code (tested on 2.1.339), run `sh scripts/install-check.sh` from the repository root. This uses a disposable profile. The current package includes a hosted MCP connection. Review [the connection guide](docs/architecture/connection.md) before installing. Use the lesson-16 tag for offline design without a server. In an isolated profile run the following in the shell.
@@ -58,6 +77,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-34` | [Rehearse the purchase in isolation](docs/lessons/34-rehearsal.md) | Tell a test grant from a Stripe purchase |
 | `lesson-35` | [Automate package and application checks](docs/lessons/35-checks.md) | Run checks without a model account |
 | `lesson-36` | [Rehearse an upgrade](docs/lessons/36-updates-and-versions.md) | Compare package versions and lesson tags |
+| `lesson-37` | [Prepare the local release candidate](docs/lessons/37-release-candidate.md) | Review the install path and remaining release gates |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 
@@ -66,12 +86,19 @@ git log --reverse --oneline --decorate
 git show lesson-01:docs/lessons/01-the-problem.md
 ```
 
-## Where we're heading
+## Reproduce a checkpoint
 
-1. Load a minimal plugin locally, write a pricing Skill and compare Claude's answers with and without it.
-2. Add access guidance when our first customer asks to share a subscription. Package the plugin in a marketplace.
-3. Inspect a Salable catalogue through MCP, review a proposed change and verify what was saved in Test Mode.
-4. Connect a reporting app to checkout and enforce access on the server. Explore seats, usage, prepaid credits and subscription changes.
-5. Rehearse a clean installation and test the complete purchase journey before publishing instructions.
+Run these commands from this repository to inspect the first marketplace without changing the current branch.
 
-We'll distinguish examples from observed results throughout. A validated package, a working Skill and a purchase that unlocks a feature each need their own evidence.
+```sh
+lesson=$(mktemp -d)
+git archive lesson-08 | tar -x -C "$lesson"
+(cd "$lesson" && sh scripts/install-check.sh)
+git diff lesson-07 lesson-08 -- .claude-plugin
+```
+
+For the current revision run `sh scripts/check.sh` followed by `sh scripts/upgrade-check.sh`. These require the Claude Code binary but no model login. See the [reports example](examples/reports/README.md), [evaluation guide](evals/README.md) and [authenticated rehearsal](docs/architecture/rehearsal.md) for separate checks.
+
+## Remove a local installation
+
+In the profile where you installed the package run `claude plugin uninstall salable@salable-lessons` and then `claude plugin marketplace remove salable-lessons`. Restart Claude Code and verify the inventory. Removing a plugin has no effect on existing Salable resources.

@@ -43,6 +43,11 @@ export function reports({ REPORT_A_PASSWORD: a, REPORT_B_PASSWORD: b } = {}, pay
       }
     }
     if (req.method === 'GET' && path === '/export.csv') {
+      try {
+        if (!payments || !await payments.canExport(user)) return res.writeHead(403).end('Pro required')
+      } catch {
+        return res.writeHead(503).end('Access could not be confirmed')
+      }
       res.writeHead(200, { 'Content-Type': 'text/csv' })
       return res.end(csv)
     }

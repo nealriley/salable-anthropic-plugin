@@ -26,7 +26,7 @@ test('two authenticated users can view the report', async t => {
   assert.equal((await request('/export.csv','sam_demo:fake-first')).status,401)
   for (const user of [alex,sam]) {
     assert.equal((await request('/',user)).status,200)
-    assert.equal((await request('/export.csv',user)).status,200)
+    assert.equal((await request('/export.csv',user)).status,403)
   }
 })
 
@@ -56,4 +56,29 @@ test('wrong mode and foreign redirects fail closed', async () => {
   for(const url of ['https://other.invalid/','https://checkout.stripe.com/c/pay/cs_live_fake']) {
     await assert.rejects(billing(config,async () => Response.json({data:{url}})).checkout('sam_demo'))
   }
+})
+
+test('a success URL cannot grant access and the same URL stays scoped to the buyer', async t => {
+  let paid = false
+  const request = await start(t,billing(config, async url => {
+    const q = new URL(url).searchParams
+    const user = q.get('granteeId')
+    assert.equal(q.get('owner'),user)
+    if (!paid) return new Response(null,{status:404})
+    return Response.json({data:{entitlements:[{ type:user === 'alex_demo' ? 'entitlement' : 'token',
+      value:'csv_export', expiryDate:null }]}})
+  }))
+  assert.equal((await request('/export.csv?return=success',alex)).status,403)
+  paid = true
+  const csv = await request('/export.csv',alex)
+  assert.equal(csv.status,200)
+  assert.match(await csv.text(),/January,12/)
+  assert.equal((await request('/export.csv?owner=alex_demo',sam)).status,403)
+  paid = false
+  assert.equal((await request('/export.csv',alex)).status,403)
+})
+
+test('access lookup failure is distinct from a missing grant', async t => {
+  const request = await start(t,billing(config, async () => new Response(null,{status:500})))
+  assert.equal((await request('/export.csv',sam)).status,503)
 })

@@ -17,3 +17,7 @@ When app authentication is missing, explain what must be established and stop be
 When the request is ambiguous, spans domains or proposes changes, read `${CLAUDE_PLUGIN_ROOT}/references/interaction.md`. A selection never approves a change.
 
 For a fixed team fee and named seats, read `${CLAUDE_PLUGIN_ROOT}/references/fixed-seats.md`.
+
+Use GET /api/entitlements/check with granteeId and the intended owner. Match data.entitlements by type entitlement and value, never a matching token or meter. Fresh active grants can include a grace period or a null perpetual expiry. Check policy before expiring one locally. Distinguish 404 from service failure and fail closed on unknowns. Verify signatures when relying on preserved results, scope caches by mode, owner and beneficiary, and invalidate on revocation.
+
+[Check entitlements](https://salable.app/docs/check-entitlements)

@@ -17,7 +17,7 @@ A focused D05 rerun with the finished wrapper scored both arms 1.00 even though 
 - Fresh local profile, one non-builtin plugin. The candidate registered eight commands and connected to `plugin:salable:salable` with 43 tools. This profile did not have Claude model login.
 - Separate signed-in project with unrelated servers excluded. `/salable:catalogue` attempted a product-list read. A permission denial stopped the call. A second run with a single permission for `mcp__plugin_salable_salable__products_list` and limit one returned 200. An empty catalogue did not prove mode by itself.
 - The declined-proposal turn used no catalogue tools. Independent catalogue reads matched across it. A missing-app-login turn stopped without remote calls. These tests cover two negative paths.
-- The reports demo covers allowed and denied synthetic grants. The hosted fixture, independent price readback, Stripe test subscription and real feature unlock are separate gates. See [the checklist](architecture/rehearsal.md).
+- The [Test Mode run](test-purchase.md) verified the approved offer and a Stripe-backed subscription. The buyer initially received 403 while activation was pending, then 200 with the CSV. The second login continued to receive 403.
 
 ## Original suite scores
 

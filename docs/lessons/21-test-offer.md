@@ -14,7 +14,7 @@ Run `node --test tests/offer.test.mjs`. In a disposable project with the intende
 
 ## What we verified
 
-A signed-in session in an empty project with only the plugin server exposed 43 tools. Without permission the read was denied. A one-call permission for `mcp__plugin_salable_salable__products_list` returned 200. A separate decline turn produced zero tool calls. Before and after reads agreed. The local payload check passed. Actual writes and readback remain separately gated.
+A signed-in session in an empty project with only the plugin server exposed 43 tools. Without permission the read was denied. A one-call permission for `mcp__plugin_salable_salable__products_list` returned 200. A separate decline turn produced zero tool calls. Before and after reads agreed. The local payload check passed. After the tagged lesson, [the approved Test Mode run](../test-purchase.md) created one product, one entitlement and one plan. An independent read confirmed 1,000 pence every month and the linked CSV entitlement.
 
 Next we’ll protect existing offers from accidental changes.
 

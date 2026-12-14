@@ -7,7 +7,7 @@ Local candidate for review. No package has been published from this repository.
 - Eight Claude Code Skills cover commercial modelling, catalogue review, access, checkout, subscriptions, measured usage, tokens and webhooks.
 - One hosted MCP connection and a map of 119 API operations support inspection and integration planning.
 - The sample app exercises two identities, an owner-scoped feature check and a Test Mode checkout adapter.
-- Local checks and model comparisons are recorded separately from the [payment rehearsal](docs/architecture/rehearsal.md). Hosted plan provisioning and a Stripe test unlock require their own evidence.
+- Local checks and model comparisons are recorded separately from the [payment rehearsal](docs/architecture/rehearsal.md). The [purchase record](docs/test-purchase.md) covers the approved catalogue writes, Stripe sandbox redirect fix and buyer-only CSV download.
 
 ## 0.1.0 · Teaching checkpoints
 

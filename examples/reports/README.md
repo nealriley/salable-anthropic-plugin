@@ -14,4 +14,4 @@ Without billing configuration the report stays free and the export is denied. On
 
 Confirm the denial before checkout. Use only Stripe test details. When you return, try the CSV again. The app obtains a fresh owner-scoped check every time. A fresh response can include an active grant in its grace period. There is no stored entitlement or offline signature verification in this demo. For a real app verify stored responses and handle revocation explicitly.
 
-Check Sam's direct request separately. Only report a successful checkout if an actual test subscription for Alex accounts for the changed access.
+If Stripe shows success while the download still returns 403, wait and repeat the read checks in the [rehearsal](../../docs/architecture/rehearsal.md). The [test purchase record](../../docs/test-purchase.md) shows this delay and how we recovered an existing cart. Check Sam's direct request separately. Only report a successful checkout if an actual test subscription for Alex accounts for the changed access.

@@ -6,7 +6,7 @@ What should Claude ask before it starts writing code? We'll build a plugin aroun
 
 **Local release candidate 0.2.0-rc.1** · [What changed](CHANGELOG.md) · [Skill design](docs/decisions/skill-boundaries.md) · [Contribute](CONTRIBUTING.md)
 
-**Learning to build plugins?** Start at [Lesson 01](docs/lessons/01-the-problem.md) and follow the tagged commits. **Integrating Salable?** Choose one task below. The catalogue write path and paid checkout still need an authenticated purchase rehearsal. This package is for local testing in Claude Code.
+**Learning to build plugins?** Start at [Lesson 01](docs/lessons/01-the-problem.md) and follow the tagged commits. **Integrating Salable?** Choose one task below. We [verified one Stripe test purchase](docs/test-purchase.md) after recovering the original cart. Only the buyer could download the CSV. This package is for local testing in Claude Code.
 
 ## Choose a task
 

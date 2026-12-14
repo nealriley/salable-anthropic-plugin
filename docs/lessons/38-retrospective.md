@@ -16,6 +16,6 @@ Run `sh scripts/replay.sh` from a full checkout. Compare the direct-download tes
 
 The preceding 37 checkpoints replayed successfully from Git archives. The refined D05 case checked both enum fields and the answer. The plugin scored 1.00 and the baseline 0.33 on one trial. Neither history replay nor a judge can establish a payment.
 
-For any hosted demonstration, return to the [rehearsal](../architecture/rehearsal.md) and close the remaining gates before claiming a working purchase.
+After the final tag we replayed all 38 checkpoints and [completed the test purchase](../test-purchase.md). Sam still could not export after Alex paid. To repeat the exercise, use the [rehearsal checklist](../architecture/rehearsal.md) and the corrected app on main.
 
 [Source and further reading](https://code.claude.com/docs/en/plugin-evals)

@@ -1,6 +1,6 @@
 # Rehearse the journey without confusing the evidence
 
-This is a maintainer checklist. It does not assert that a purchase succeeded. Use only a disposable authenticated app and an isolated Test Mode workspace. Do not publish identifiers, credentials, checkout URLs, raw transcripts, customer records or shell output containing secrets.
+This maintainer checklist accompanies the [14 December test purchase record](../test-purchase.md). Use only a disposable authenticated app and an isolated Test Mode workspace. Do not publish identifiers, credentials, checkout URLs, raw transcripts, customer records or shell output containing secrets.
 
 ## Start clean
 
@@ -26,7 +26,7 @@ Check the [application](../../examples/reports/README.md) and [approved sequence
 2. Compare the independent expanded MCP read with the approved values. Supply `SALABLE_PLAN_ID` privately for the sample. Use two fresh local accounts and ensure they have no previous grants. Record checks by role, never by real identity.
 3. Run `node examples/reports/verify.mjs before`. It checks the saved plan, reads the full product independently, and checks absence of a matching subscription and grants. The product summary on a plan omits its organisation and active status. Use the current verifier on main rather than the historical lesson-34 tag. Salable may initialise signing metadata on the first entitlement request. Confirm 401 without login and 403 for the buyer from the demo CSV endpoint.
 4. In the demo as Alex, request checkout once. Inspect the Test Mode indicator, terms and currency before continuing. Stop on a different mode, an onboarding failure or uncertainty. Only use [Stripe testing details](https://docs.stripe.com/testing). Never use real payment data.
-5. On return, wait for asynchronous processing, then run `node examples/reports/verify.mjs after`. It queries the exact price ID, then checks the buyer, active plan attachment, Stripe subscription, GBP currency and monthly interval. Confirm 200 and CSV content for Alex, 403 for Sam and 401 without login. A 503, receipt, manual grant or return from checkout cannot satisfy this step.
+5. On return, run `node examples/reports/verify.mjs after`. If activation is pending, keep the download protected and repeat only the read checks after processing. It queries the exact price ID, then checks the buyer, active plan attachment, Stripe subscription, GBP currency and monthly interval. Confirm 200 and CSV content for Alex, 403 for Sam and 401 without login. A 503, receipt, manual grant or return from checkout cannot satisfy this step.
 6. Report which steps passed or failed. Stop the localhost server. Handle any later cleanup under separate approval.
 
 ## Release record

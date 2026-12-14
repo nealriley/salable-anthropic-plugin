@@ -6,7 +6,7 @@ Adding an annual option should leave the buyer with one recurring bill. A setup 
 
 ## What changed
 
-The [check the first invoice and the renewal guide](../../plugins/salable/references/cadence.md) adds this decision to the pricing Skill. When comparing intervals or currencies, check each first invoice and renewal independently.
+The [price matrix](../../plugins/salable/references/cadence.md) gives the pricing Skill a concrete decision. Put the setup fee in a separate column. Remove that column when calculating the next payment. Include a separate row for every supported currency.
 
 ## Try it
 

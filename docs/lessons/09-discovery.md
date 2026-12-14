@@ -6,7 +6,7 @@
 
 ## What changed
 
-The [find the unit of value guide](../../plugins/salable/references/discovery.md) adds this decision to the pricing Skill. For an open-ended monetisation question, compare offers at two workloads before committing to a pricing model.
+The [pricing interview](../../plugins/salable/references/discovery.md) gives the pricing Skill a concrete decision. For a single user, £10 a month and 50p per download tie at 20 exports. At 100 exports the buyer pays £10 or £50. Use that difference to ask whether the buyer values a predictable bill or a low starting price.
 
 ## Try it
 

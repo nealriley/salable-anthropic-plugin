@@ -6,7 +6,7 @@ A customer with 37 exports left buys two packs of 500. Should they now have 1,00
 
 ## What changed
 
-The [sell prepaid export credits guide](../../plugins/salable/references/allowances.md) adds this decision to the pricing Skill. For pricing prepaid credits, distinguish pack quantity from balance units.
+The [allowance model](../../plugins/salable/references/allowances.md) gives the pricing Skill a concrete decision. Two packs of 500 add 1,000 units to an existing 37. A monthly reset is a separate event. Ask which grants survive it.
 
 ## Try it
 

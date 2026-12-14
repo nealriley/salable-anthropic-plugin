@@ -6,7 +6,7 @@ Our developer has chosen unlimited personal downloads. A billing price alone can
 
 ## What changed
 
-The [price an individual export plan guide](../../plugins/salable/references/personal-plan.md) adds this decision to the pricing Skill. For individual fixed subscriptions, map the feature to a separate grant and compare two logins.
+The [personal offer](../../plugins/salable/references/personal-plan.md) gives the pricing Skill a concrete decision. Write the price and the benefit on separate lines. If Pro is renamed tomorrow, the feature key should still make sense.
 
 ## Try it
 

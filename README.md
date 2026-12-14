@@ -37,6 +37,8 @@ Start a new Claude Code session in a sample app and select pricing from the slas
 
 ## Follow the build
 
+[Reusable authoring guide](docs/authoring.md) · [Evaluation results and limitations](docs/observations.md) · [Replay the tagged history](scripts/replay.sh)
+
 Each lesson adds one idea, a way to check it and a Git tag. Start with the developer's request, try the exercise, then compare your reasoning with the worked example.
 
 | Checkpoint | Lesson | What you can check |
@@ -78,6 +80,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-35` | [Automate package and application checks](docs/lessons/35-checks.md) | Run checks without a model account |
 | `lesson-36` | [Rehearse an upgrade](docs/lessons/36-updates-and-versions.md) | Compare package versions and lesson tags |
 | `lesson-37` | [Prepare the local release candidate](docs/lessons/37-release-candidate.md) | Review the install path and remaining release gates |
+| `lesson-38` | [Return to the support ticket](docs/lessons/38-retrospective.md) | Reproduce the build and audit the evidence |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

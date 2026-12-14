@@ -6,7 +6,7 @@ Starter and Pro may be alternatives while Analytics works with either. A single 
 
 ## What changed
 
-The [keep an add-on compatible guide](../../plugins/salable/references/trials.md) adds this decision to the pricing Skill. For tiers, trials and add-ons, confirm exclusivity and initial payment behaviour.
+The [compatibility table](../../plugins/salable/references/trials.md) gives the pricing Skill a concrete decision. List every pair the owner should be allowed to buy together. Only the forbidden pair should share a tier tag. A trial changes collection timing, not the relationships in that table.
 
 ## Try it
 

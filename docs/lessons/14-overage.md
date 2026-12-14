@@ -6,7 +6,7 @@ We promised the first thousand exports are included. A rate attached to the wron
 
 ## What changed
 
-The [bill only the excess guide](../../plugins/salable/references/overage.md) adds this decision to the pricing Skill. For included usage and overage, calculate both sides of each tier boundary.
+The [overage calculation](../../plugins/salable/references/overage.md) gives the pricing Skill a concrete decision. At export 1,001 a graduated rate charges 2p for one extra unit. A volume rate of 2p applied to all 1,001 units would charge £20.02.
 
 ## Try it
 

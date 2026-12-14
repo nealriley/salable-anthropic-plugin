@@ -6,7 +6,7 @@ The buyer has a receipt. Will they still be able to download next year?
 
 ## What changed
 
-The [separate lifetime rights from receipts guide](../../plugins/salable/references/lasting-access.md) adds this decision to the pricing Skill. For one-off, perpetual or bespoke agreements, determine what outlives the payment.
+The [lifetime access comparison](../../plugins/salable/references/lasting-access.md) gives the pricing Skill a concrete decision. A receipt records the purchase. To grant permanent use of the export route, the app still needs a right it can check after the payment session ends.
 
 ## Try it
 

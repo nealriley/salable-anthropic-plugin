@@ -1,0 +1,11 @@
+# Local credentials and Claude Code preferences
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Local dependencies, evaluation output and OS metadata
+node_modules/
+evals/results/
+*.log
+.DS_Store

@@ -1,0 +1,32 @@
+# Building a Salable plugin for Claude Code
+
+> “Everyone who signs in can read the monthly report. I want to charge £10 a month for CSV downloads.”
+
+What should Claude ask before it starts writing code? We'll build a plugin around that question, then follow the feature from a pricing decision to a protected download.
+
+**Here to use the plugin?** This first checkpoint is a design exercise. There is no installable package yet. You can complete it without a Claude or Salable account.
+
+## Follow the build
+
+Each lesson adds one idea, a way to check it and a Git tag. Start with the developer's request, try the exercise, then compare your reasoning with the worked example.
+
+| Checkpoint | Lesson | What you can check |
+| --- | --- | --- |
+| `lesson-01` | [Who gets the download?](docs/lessons/01-the-problem.md) | Decide whether two people on the same team should both get access. |
+
+To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
+
+```sh
+git log --reverse --oneline --decorate
+git show lesson-01:docs/lessons/01-the-problem.md
+```
+
+## Where we're heading
+
+1. Load a minimal plugin locally, write a pricing Skill and compare Claude's answers with and without it.
+2. Add access guidance when our first customer asks to share a subscription. Package the plugin in a marketplace.
+3. Inspect a Salable catalogue through MCP, review a proposed change and verify what was saved in Test Mode.
+4. Connect a reporting app to checkout and enforce access on the server. Explore seats, usage, prepaid credits and subscription changes.
+5. Rehearse a clean installation and test the complete purchase journey before publishing instructions.
+
+We'll distinguish examples from observed results throughout. A validated package, a working Skill and a purchase that unlocks a feature each need their own evidence.

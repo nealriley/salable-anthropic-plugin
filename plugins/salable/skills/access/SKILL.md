@@ -15,3 +15,5 @@ Review the existing identity model before suggesting changes. Work read-only on 
 When app authentication is missing, explain what must be established and stop before provisioning or implementing checkout.
 
 When the request is ambiguous, spans domains or proposes changes, read `${CLAUDE_PLUGIN_ROOT}/references/interaction.md`. A selection never approves a change.
+
+For a fixed team fee and named seats, read `${CLAUDE_PLUGIN_ROOT}/references/fixed-seats.md`.

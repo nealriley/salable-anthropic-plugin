@@ -25,3 +25,5 @@ For individual fixed subscriptions, map the feature to a separate grant and comp
 When comparing intervals or currencies, check each first invoice and renewal independently. Read `${CLAUDE_PLUGIN_ROOT}/references/cadence.md`.
 
 For tiers, trials and add-ons, confirm exclusivity and initial payment behaviour. Read `${CLAUDE_PLUGIN_ROOT}/references/trials.md`.
+
+For team offers with named members, compare the pack price with a per-person charge. Read `${CLAUDE_PLUGIN_ROOT}/references/fixed-seats.md`.

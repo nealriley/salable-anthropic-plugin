@@ -34,6 +34,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-10` | [Price an individual export plan](docs/lessons/10-personal-plan.md) | Check a personal plan against two logins |
 | `lesson-11` | [Check the first invoice and the renewal](docs/lessons/11-cadence.md) | Calculate monthly and annual checkout totals |
 | `lesson-12` | [Keep an add-on compatible](docs/lessons/12-trials.md) | Reject incompatible purchases without blocking add-ons |
+| `lesson-13` | [Charge once for five named editors](docs/lessons/13-fixed-seats.md) | Check the invoice and seat count separately |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

@@ -1,0 +1,15 @@
+---
+name: pricing
+description: Design or review Salable pricing when a developer wants to monetise a feature, choose a billing model or change a plan. Skip cosmetic pricing page edits.
+---
+
+# Review a Salable offer
+
+Start from the developer's request. For advice, work offline with what they tell you. Keep this review read-only.
+
+1. Identify the paying owner, the beneficiary (grantee) and the protected action. If “£10 for Pro” could cover one person or their workspace, ask who the purchase covers before choosing a model. Keep any explicit choices.
+2. Describe one invoice in the chosen currency and cadence. Ask for missing commercial terms before presenting a final price. Label illustrative figures and unresolved assumptions.
+3. Map the offer to a product, plan, billable line item and entitlement. Name the server action that must check access with the authenticated identity.
+4. Give one allowed and one denied example, including a direct request that bypasses the UI. End with the most consequential open question if anything is unresolved.
+
+For a quick question, give only the relevant part of this review.

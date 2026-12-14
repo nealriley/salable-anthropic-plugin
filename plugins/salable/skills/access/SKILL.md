@@ -13,3 +13,5 @@ Review the existing identity model before suggesting changes. Work read-only on 
 - If somebody paid but lacks access, inspect subscription state, linked entitlements, grantee, group, expiry and cache before suggesting any change. A receipt alone cannot establish a right.
 
 When app authentication is missing, explain what must be established and stop before provisioning or implementing checkout.
+
+When the request is ambiguous, spans domains or proposes changes, read `${CLAUDE_PLUGIN_ROOT}/references/interaction.md`. A selection never approves a change.

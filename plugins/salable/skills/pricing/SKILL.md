@@ -15,3 +15,5 @@ Start from the developer's request. For advice, work offline with what they tell
 For a quick question, give only the relevant part of this review.
 
 When translating an offer into Salable catalogue objects, keep charges and grants separate. Read `${CLAUDE_PLUGIN_ROOT}/references/offer-structure.md`.
+
+When the request is ambiguous, spans domains or proposes changes, read `${CLAUDE_PLUGIN_ROOT}/references/interaction.md`. A selection never approves a change.

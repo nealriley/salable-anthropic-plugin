@@ -6,7 +6,7 @@ What should Claude ask before it starts writing code? We'll build a plugin aroun
 
 ## Try the local package
 
-With Git, Node.js 22.16+ and Claude Code (tested on 2.1.339), run `sh scripts/install-check.sh` from the repository root. This uses a disposable profile. For a personal install, review the package first, then run the following in the shell.
+With Git, Node.js 22.16+ and Claude Code (tested on 2.1.339), run `sh scripts/install-check.sh` from the repository root. This uses a disposable profile. The current package includes a hosted MCP connection. Review [the connection guide](docs/architecture/connection.md) before installing. Use the lesson-16 tag for offline design without a server. In an isolated profile run the following in the shell.
 
 ```sh
 claude plugin marketplace add "$PWD"
@@ -38,6 +38,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-14` | [Bill only the excess](docs/lessons/14-overage.md) | Test exports 999, 1000 and 1001 |
 | `lesson-15` | [Sell prepaid export credits](docs/lessons/15-allowances.md) | Choose reset, carry-over or top-up |
 | `lesson-16` | [Separate lifetime rights from receipts](docs/lessons/16-lasting-access.md) | Distinguish a payment from an ongoing grant |
+| `lesson-17` | [Connect to the hosted catalogue](docs/lessons/17-connection.md) | Verify the transport separately from authentication |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

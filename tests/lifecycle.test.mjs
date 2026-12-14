@@ -16,3 +16,21 @@ test('a replacement at capacity never needs a sixth seat', () => {
   const fewer = membershipChange(group,{type:'remove',granteeId:'e'}).expectedMembers
   assert.deepEqual(membershipChange({...group,roster:fewer},add).expectedMembers,edit.expectedMembers)
 })
+
+import { subscriptionAction } from '../examples/reports/subscriptions.mjs'
+
+test('only the payer can prepare a change and ambiguous cancellation is rejected', () => {
+  const sub = {id:'sub_demo',owner:'alex',planId:'starter'}
+  const act = action => subscriptionAction(sub,'alex',action)
+  assert.throws(() => subscriptionAction(sub,'sam',{type:'portal'}),/ownership/)
+  assert.equal(act({type:'portal'}).body.features.paymentMethodUpdate.enabled,true)
+  assert.throws(() => act({type:'cancel'}),/Clarify/)
+  assert.match(act({type:'end-at-renewal'}).path,/auto-renew\?status=disable$/)
+  assert.throws(() => act({type:'cancel-now'}),/refund/)
+  assert.deepEqual(act({type:'cancel-now',prorate:false}).body,{prorate:false})
+  for (const newPlanId of ['pro','basic']) {
+    const replace = {type:'replace',newPlanId}
+    assert.throws(() => act(replace),/proration/)
+    assert.deepEqual(act({...replace,proration:'none'}).body.items,[{action:'replace',planId:'starter',newPlanId}])
+  }
+})

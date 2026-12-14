@@ -29,3 +29,5 @@ For tiers, trials and add-ons, confirm exclusivity and initial payment behaviour
 For team offers with named members, compare the pack price with a per-person charge. Read `${CLAUDE_PLUGIN_ROOT}/references/fixed-seats.md`.
 
 For included usage and overage, calculate both sides of each tier boundary. Read `${CLAUDE_PLUGIN_ROOT}/references/overage.md`.
+
+For pricing prepaid credits, distinguish pack quantity from balance units. Read `${CLAUDE_PLUGIN_ROOT}/references/allowances.md`.

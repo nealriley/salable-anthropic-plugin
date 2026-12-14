@@ -36,6 +36,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-12` | [Keep an add-on compatible](docs/lessons/12-trials.md) | Reject incompatible purchases without blocking add-ons |
 | `lesson-13` | [Charge once for five named editors](docs/lessons/13-fixed-seats.md) | Check the invoice and seat count separately |
 | `lesson-14` | [Bill only the excess](docs/lessons/14-overage.md) | Test exports 999, 1000 and 1001 |
+| `lesson-15` | [Sell prepaid export credits](docs/lessons/15-allowances.md) | Choose reset, carry-over or top-up |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

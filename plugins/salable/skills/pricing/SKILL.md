@@ -21,3 +21,5 @@ When the request is ambiguous, spans domains or proposes changes, read `${CLAUDE
 For an open-ended monetisation question, compare offers at two workloads before committing to a pricing model. Read `${CLAUDE_PLUGIN_ROOT}/references/discovery.md`.
 
 For individual fixed subscriptions, map the feature to a separate grant and compare two logins. Read `${CLAUDE_PLUGIN_ROOT}/references/personal-plan.md`.
+
+When comparing intervals or currencies, check each first invoice and renewal independently. Read `${CLAUDE_PLUGIN_ROOT}/references/cadence.md`.

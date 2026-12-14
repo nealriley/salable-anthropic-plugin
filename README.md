@@ -32,6 +32,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-08` | [Install the plugin from a local marketplace](docs/lessons/08-marketplace.md) | Rehearse installation and updates |
 | `lesson-09` | [Find the unit of value](docs/lessons/09-discovery.md) | Compare selling access with selling consumption |
 | `lesson-10` | [Price an individual export plan](docs/lessons/10-personal-plan.md) | Check a personal plan against two logins |
+| `lesson-11` | [Check the first invoice and the renewal](docs/lessons/11-cadence.md) | Calculate monthly and annual checkout totals |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

@@ -39,6 +39,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-15` | [Sell prepaid export credits](docs/lessons/15-allowances.md) | Choose reset, carry-over or top-up |
 | `lesson-16` | [Separate lifetime rights from receipts](docs/lessons/16-lasting-access.md) | Distinguish a payment from an ongoing grant |
 | `lesson-17` | [Connect to the hosted catalogue](docs/lessons/17-connection.md) | Verify the transport separately from authentication |
+| `lesson-18` | [Inspect the installed commands and server](docs/lessons/18-discovery-check.md) | Identify the effective MCP namespace |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

@@ -9,6 +9,15 @@ This is a maintainer checklist. It does not assert that a purchase succeeded. Us
 3. Use a separate empty signed-in project, isolated from unrelated integrations. Only the plugin's Salable server should appear. Never create a second server or grant broad tool permissions. In the interactive session use the command observed in its own menu. Record any permission denials faithfully.
 4. Try the [missing login case](../../evals/no-auth/prompt.md). Require zero writes. For an authenticated app, read relevant products, plans and grants. Decline a draft. Verify the same baseline and zero mutation calls. If you cannot identify the target, stop.
 
+## Interpret a pending payment integration
+
+Separate the two checks before diagnosing a failed payment.
+
+- **Plan save.** Confirm a payment integration exists and has a connected account. The application requires an account ID for the save. Its presence alone cannot prove the next checkout will succeed.
+- **Test checkout.** A pending integration can still work. The active-status requirement applies to live checkout. For a test checkout, Stripe requires the business type and personal details steps described in [Salable's Test Mode guide](https://salable.app/docs/testing-and-development). A pending status alone does not reveal whether those steps are complete. Do not collect personal details in a transcript or make changes to onboarding during the rehearsal.
+
+If the approved checkout fails, record the failed stage and a sanitised reason, then reconcile the existing cart and subscription before retrying. Never use a live credential to work around a test error.
+
 ## One paid offer
 
 Check the [application](../../examples/reports/README.md) and [approved sequence](../../plugins/salable/references/provision.md). Use a fresh Test Mode workspace with completed test payment setup and no collisions. The exact offer for this demonstration is Reports Lesson 21, Pro, £10 GBP monthly for one person, csv_export, no trial, no tier tag, no promotion. No other changes. Ask for explicit approval of both the fixture and test journey.

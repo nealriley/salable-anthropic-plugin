@@ -31,6 +31,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-07` | [Ask once and keep the answer](docs/lessons/07-interaction.md) | Resolve duplicate plan names |
 | `lesson-08` | [Install the plugin from a local marketplace](docs/lessons/08-marketplace.md) | Rehearse installation and updates |
 | `lesson-09` | [Find the unit of value](docs/lessons/09-discovery.md) | Compare selling access with selling consumption |
+| `lesson-10` | [Price an individual export plan](docs/lessons/10-personal-plan.md) | Check a personal plan against two logins |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

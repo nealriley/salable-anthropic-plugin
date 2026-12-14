@@ -19,3 +19,5 @@ When translating an offer into Salable catalogue objects, keep charges and grant
 When the request is ambiguous, spans domains or proposes changes, read `${CLAUDE_PLUGIN_ROOT}/references/interaction.md`. A selection never approves a change.
 
 For an open-ended monetisation question, compare offers at two workloads before committing to a pricing model. Read `${CLAUDE_PLUGIN_ROOT}/references/discovery.md`.
+
+For individual fixed subscriptions, map the feature to a separate grant and compare two logins. Read `${CLAUDE_PLUGIN_ROOT}/references/personal-plan.md`.

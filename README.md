@@ -55,6 +55,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-31` | [Recognise a redelivery](docs/lessons/31-webhooks.md) | Verify signatures and duplicate handling |
 | `lesson-32` | [Trace a missing export](docs/lessons/32-diagnosis.md) | Find the first disagreement in a paid user journey |
 | `lesson-33` | [Compare behaviour across 29 requests](docs/lessons/33-evaluations.md) | Check routing and commercial reasoning separately |
+| `lesson-34` | [Rehearse the purchase in isolation](docs/lessons/34-rehearsal.md) | Tell a test grant from a Stripe purchase |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

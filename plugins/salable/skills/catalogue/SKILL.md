@@ -14,3 +14,5 @@ Use only the plugin's verified Salable connection. This inspection is read-only.
 5. Report the target, commercial promise, current charges and rights, ambiguities and missing evidence. A tool reply may wrap the payload inside `statusCode` and `data`. Inspect the actual status and shape. Do not treat an error as an empty catalogue.
 
 When the request is ambiguous, spans domains or proposes changes, read `${CLAUDE_PLUGIN_ROOT}/references/interaction.md`. A selection never approves a change.
+
+For requested changes present a draft for review. Stop and wait for explicit approval of that exact draft before any write. Read `${CLAUDE_PLUGIN_ROOT}/references/proposal.md`.

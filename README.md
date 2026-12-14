@@ -41,6 +41,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-17` | [Connect to the hosted catalogue](docs/lessons/17-connection.md) | Verify the transport separately from authentication |
 | `lesson-18` | [Inspect the installed commands and server](docs/lessons/18-discovery-check.md) | Identify the effective MCP namespace |
 | `lesson-19` | [Read the current offer](docs/lessons/19-catalogue.md) | Recognise an empty result and a partial result |
+| `lesson-20` | [Review an exact proposal](docs/lessons/20-approval.md) | Distinguish a selection from approval |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

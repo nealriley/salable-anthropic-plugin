@@ -30,6 +30,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-06` | [Separate access from pricing](docs/lessons/06-access.md) | Distinguish a seat from a purchase |
 | `lesson-07` | [Ask once and keep the answer](docs/lessons/07-interaction.md) | Resolve duplicate plan names |
 | `lesson-08` | [Install the plugin from a local marketplace](docs/lessons/08-marketplace.md) | Rehearse installation and updates |
+| `lesson-09` | [Find the unit of value](docs/lessons/09-discovery.md) | Compare selling access with selling consumption |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

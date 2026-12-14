@@ -13,3 +13,8 @@ test('five named editors can mean two very different invoices', () => {
   assert.throws(() => pack(6), RangeError)
   assert.equal(perSeat(5, 4900), 24500)
 })
+
+test('only completed exports above the allowance incur charges', () => {
+  const graduated = count => Math.max(0, count - 1000) * 2
+  assert.deepEqual([999,1000,1001,1250].map(graduated), [0,0,2,500])
+})

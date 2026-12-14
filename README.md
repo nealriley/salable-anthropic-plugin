@@ -44,6 +44,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-20` | [Review an exact proposal](docs/lessons/20-approval.md) | Distinguish a selection from approval |
 | `lesson-21` | [Provision one approved test offer](docs/lessons/21-test-offer.md) | Verify £10 monthly and csv_export |
 | `lesson-22` | [Keep a narrow edit narrow](docs/lessons/22-updates.md) | Retain the annual price, grants and trial |
+| `lesson-23` | [Recover from an ambiguous save](docs/lessons/23-recovery.md) | Distinguish a timeout from a rejected write |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

@@ -6,6 +6,8 @@ To explore in a browser, supply two distinct disposable passwords privately thro
 
 The demo uses HTTP Basic on loopback solely to exercise identity checks. Never deploy it or use real passwords. A real app should use its own authenticated session and tenant checks.
 
+For a local rehearsal with no remote access, run `node --test tests/verify.test.mjs`. This starts the real loopback app with an in-memory Salable substitute. Watch the simulated buyer remain denied after a return URL until the service reports a grant. The second login stays denied after activation.
+
 ## Optional Test Mode journey
 
 Without billing configuration the report stays free and the export is denied. Only after the approved fixture has been verified, supply its `SALABLE_PLAN_ID` and the server-only Test Mode `SALABLE_API_KEY` in the private process environment. The purchase button assumes the reviewed GBP 10 monthly personal plan. Use a clean workspace and fresh identities. Do not retry a pending purchase.

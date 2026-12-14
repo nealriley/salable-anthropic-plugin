@@ -16,6 +16,10 @@ Run `node --test tests/*.test.mjs` from the repository root. Run the offline tes
 
 Claude Code 2.1.339 registered eight commands and connected to 43 tools in the fresh profile. A separate signed-in project with only the plugin server stopped on missing login even with reference access. Synthetic checks rejected a direct grant, an incomplete read, wrong units and another environment. Actual payment remains a separate release gate.
 
+## Correction after replay
+
+The original Lesson 34 mock put the product's organisation and active flag inside the plan response. The expanded product actually supplies only its ID, name and archive date. Use the current verifier on the main branch for the connected exercise. It fetches the full product separately, checks the organisation and filters the purchased subscription by the reviewed price. The revised local test also checks the HTTP download before and after a simulated payment. The original tag is preserved so you can compare the assumptions.
+
 Next we’ll automate what can run without any account.
 
 [Source and further reading](https://salable.app/docs/testing-and-development)

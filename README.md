@@ -17,6 +17,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-03` | [Teach Claude the first question](docs/lessons/03-pricing-skill.md) | Discover one Skill |
 | `lesson-04` | [Measure what the Skill adds](docs/lessons/04-baseline.md) | Separate discovery from answer quality |
 | `lesson-05` | [Load the catalogue model on demand](docs/lessons/05-references.md) | Explain two prices for one grant |
+| `lesson-06` | [Separate access from pricing](docs/lessons/06-access.md) | Distinguish a seat from a purchase |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

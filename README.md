@@ -57,6 +57,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-33` | [Compare behaviour across 29 requests](docs/lessons/33-evaluations.md) | Check routing and commercial reasoning separately |
 | `lesson-34` | [Rehearse the purchase in isolation](docs/lessons/34-rehearsal.md) | Tell a test grant from a Stripe purchase |
 | `lesson-35` | [Automate package and application checks](docs/lessons/35-checks.md) | Run checks without a model account |
+| `lesson-36` | [Rehearse an upgrade](docs/lessons/36-updates-and-versions.md) | Compare package versions and lesson tags |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

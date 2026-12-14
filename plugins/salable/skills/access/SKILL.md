@@ -23,3 +23,7 @@ Use GET /api/entitlements/check with granteeId and the intended owner. Match dat
 [Check entitlements](https://salable.app/docs/check-entitlements)
 
 For seat assignment, group edits or replacement at capacity, inspect the complete roster first. Read `${CLAUDE_PLUGIN_ROOT}/references/roster.md`.
+
+For a specific API operation, look up the matching rows in `${CLAUDE_PLUGIN_ROOT}/references/api.csv`. Blank tool cells mean no direct match was observed. Verify the current schema and permissions before use.
+
+When a customer paid but access fails, avoid changes and locate the first disagreement. Read `${CLAUDE_PLUGIN_ROOT}/references/diagnose.md`.

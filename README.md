@@ -53,6 +53,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-29` | [Count a completed export once](docs/lessons/29-usage.md) | Reuse the job identity after a lost response |
 | `lesson-30` | [Spend the last credit](docs/lessons/30-tokens.md) | Test a race for one remaining unit |
 | `lesson-31` | [Recognise a redelivery](docs/lessons/31-webhooks.md) | Verify signatures and duplicate handling |
+| `lesson-32` | [Trace a missing export](docs/lessons/32-diagnosis.md) | Find the first disagreement in a paid user journey |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

@@ -1,0 +1,120 @@
+area,job,method,path,operation,observed_tool
+access,Access check,GET,/api/entitlements/check,Check Entitlements,entitlements_check
+operator,Credentials,GET,/api/api-keys,List Api Keys,
+operator,Credentials,POST,/api/api-keys,Create API key,
+operator,Credentials,GET,/api/api-keys/{id},Retrieve API Key,
+operator,Credentials,GET,/api/signing-keys,Get Signing Key,
+dashboard,Dashboard history,GET,/api/ai/conversations,List AI Conversations,
+dashboard,Dashboard history,GET,/api/ai/conversations/{id},Retrieve AI Conversation,
+dashboard,Dashboard history,GET,/api/ai/messages,List AI Messages,
+subscriptions,Direct grant,POST,/api/subscriptions,Create Salable Only Subscription,
+webhooks,Event delivery,GET,/api/destinations,List Destinations,
+webhooks,Event delivery,GET,/api/destinations/{id},Retrieve Destination,
+webhooks,Event delivery,POST,/api/destinations/{id},Resend Webhook Event,
+webhooks,Event delivery,GET,/api/event-attempts,List Event Attempts,
+webhooks,Event delivery,GET,/api/event-types,List Event Types,
+webhooks,Event delivery,GET,/api/events,List Events,
+webhooks,Event delivery,GET,/api/events/{id},Retrieve Event,
+webhooks,Event delivery,GET,/api/webhooks,List Webhook Destinations,
+webhooks,Event delivery,POST,/api/webhooks,Create Webhook Destination,
+webhooks,Event delivery,DELETE,/api/webhooks/{id},Delete Webhook Destination,
+webhooks,Event delivery,GET,/api/webhooks/{id},Retrieve Webhook Destination,
+webhooks,Event delivery,PATCH,/api/webhooks/{id},Update Webhook Destination,
+webhooks,Event delivery,POST,/api/webhooks/{id}/ping,Ping Webhook Destination,
+access,Identity and seats,GET,/api/grantees,List Grantees,grantees_list
+access,Identity and seats,POST,/api/grantees,Create Grantee,
+access,Identity and seats,POST,/api/grantees/batch,Batch Create Grantees,
+access,Identity and seats,DELETE,/api/grantees/{id},Delete Grantee,
+access,Identity and seats,GET,/api/grantees/{id},Retrieve Grantee,grantees_get
+access,Identity and seats,PUT,/api/grantees/{id},Update Grantee,
+access,Identity and seats,GET,/api/groups,List Groups,groups_list
+access,Identity and seats,POST,/api/groups,Create a new group,
+access,Identity and seats,DELETE,/api/groups/{id},Delete Group,
+access,Identity and seats,GET,/api/groups/{id},Retrieve Group,groups_get
+access,Identity and seats,PUT,/api/groups/{id},Update Group,
+access,Identity and seats,POST,/api/groups/{id}/grantees,Manage Group Memberships,
+access,Identity and seats,GET,/api/memberships,List Memberships,memberships_list
+access,Identity and seats,GET,/api/memberships/{id},Retrieve Memberships,memberships_get
+access,Identity and seats,GET,/api/owners,List Owners,owners_list
+access,Identity and seats,POST,/api/owners,Create Owner,
+access,Identity and seats,DELETE,/api/owners/{id},Delete Owner,
+access,Identity and seats,GET,/api/owners/{id},Retrieve Owner,owners_get
+access,Identity and seats,PUT,/api/owners/{id},Update Owner,
+usage,Measured use,GET,/api/usage-records,List Usage Records,
+usage,Measured use,POST,/api/usage/record,Record usage,
+catalogue,Offer design,GET,/api/currency-options,List Currency Options,currency_options_list
+catalogue,Offer design,GET,/api/currency-options/{id},Retrieve Currency Option,currency_options_get
+catalogue,Offer design,GET,/api/entitlements,List Entitlements,entitlements_list
+catalogue,Offer design,POST,/api/entitlements,Create Entitlement,entitlements_create
+catalogue,Offer design,DELETE,/api/entitlements/{id},Delete Entitlement,entitlements_delete
+catalogue,Offer design,GET,/api/entitlements/{id},Retrieve Entitlement,entitlements_get
+catalogue,Offer design,PUT,/api/entitlements/{id},Update Entitlement,entitlements_update
+catalogue,Offer design,GET,/api/line-items,List Line Items,
+catalogue,Offer design,DELETE,/api/line-items/{id},Delete Line Item,line_items_delete
+catalogue,Offer design,GET,/api/line-items/{id},Retrieve Line Item,
+catalogue,Offer design,PUT,/api/line-items/{id},Update Line Item,
+catalogue,Offer design,POST,/api/line-items/{id}/archive,Archive Line Item,line_items_archive
+catalogue,Offer design,GET,/api/meters,List Meters,meters_list
+catalogue,Offer design,GET,/api/plans,List Plans,plans_list
+catalogue,Offer design,POST,/api/plans,Create Plan,plans_create
+catalogue,Offer design,POST,/api/plans/save,Save Plan,plans_save
+catalogue,Offer design,DELETE,/api/plans/{id},Delete Plan,plans_delete
+catalogue,Offer design,GET,/api/plans/{id},Retrieve Plan,plans_get
+catalogue,Offer design,PUT,/api/plans/{id},Update Plan,plans_update
+catalogue,Offer design,POST,/api/plans/{id}/archive,Archive Plan,plans_archive
+catalogue,Offer design,GET,/api/prices,List Prices,
+catalogue,Offer design,DELETE,/api/prices/{id},Delete Price,prices_delete
+catalogue,Offer design,GET,/api/prices/{id},Retrieve Price,
+catalogue,Offer design,POST,/api/prices/{id}/archive,Archive Price,prices_archive
+catalogue,Offer design,GET,/api/products,List Products,products_list
+catalogue,Offer design,POST,/api/products,Create Product,products_create
+catalogue,Offer design,POST,/api/products/copy-to-live-mode,Copy Product to Live Mode,products_copy_to_live_mode
+catalogue,Offer design,GET,/api/products/export/{id},Export Product as YAML,
+catalogue,Offer design,POST,/api/products/import,Import Product from YAML,
+catalogue,Offer design,DELETE,/api/products/{id},Delete Product,products_delete
+catalogue,Offer design,GET,/api/products/{id},Retrieve Product,products_get
+catalogue,Offer design,PUT,/api/products/{id},Update Product,products_update
+catalogue,Offer design,POST,/api/products/{id}/archive,Archive Product,products_archive
+catalogue,Offer design,GET,/api/tier-tags,List Tier Tags,tier_tags_list
+catalogue,Offer design,POST,/api/tier-tags,Create a new tier tag,tier_tags_create
+catalogue,Offer design,GET,/api/tiers,List Tiers,tiers_list
+catalogue,Offer design,GET,/api/tiers/{id},Retrieve Tier,tiers_get
+checkout,Payment readiness,GET,/api/payment-integrations,List Payment Integrations,
+checkout,Payment readiness,POST,/api/payment-integrations,Create Payment Integration,
+checkout,Payment readiness,POST,/api/payment-integrations/{id}/onboarding,Create Onboarding Link,
+checkout,Payment readiness,POST,/api/stripe/account-session,Create Account Session,
+tokens,Prepaid use,GET,/api/tokens,List Tokens,
+tokens,Prepaid use,GET,/api/tokens/balance,Get Token Balance,
+tokens,Prepaid use,POST,/api/tokens/consume,Consume Tokens,
+checkout,Purchase,POST,/api/cart-items,Create Cart Item,
+checkout,Purchase,DELETE,/api/cart-items/{id},Delete Cart Item,
+checkout,Purchase,GET,/api/carts,List Carts,
+checkout,Purchase,POST,/api/carts,Create Cart,
+checkout,Purchase,POST,/api/carts/batch,Batch Cart Actions,
+checkout,Purchase,DELETE,/api/carts/{id},Abandon Cart,
+checkout,Purchase,GET,/api/carts/{id},Retrieve Cart,
+checkout,Purchase,PUT,/api/carts/{id},Update Cart,
+checkout,Purchase,POST,/api/carts/{id}/checkout,Generate Checkout Link,
+checkout,Purchase,POST,/api/checkout,Generate Quick Checkout Link,
+checkout,Purchase history,GET,/api/receipt-items,List Receipt Items,
+checkout,Purchase history,GET,/api/receipts,List Receipts,receipts_list
+checkout,Purchase history,POST,/api/receipts/batch,Batch Receipt Actions,
+checkout,Purchase history,DELETE,/api/receipts/{id},Delete Receipt,
+checkout,Purchase history,GET,/api/receipts/{id},Retrieve Receipt,receipts_get
+subscriptions,Subscription care,POST,/api/owners/{id}/portal,Create Owner Portal,
+subscriptions,Subscription care,GET,/api/subscription-plan-line-items,List Subscription Plan Line Items,
+subscriptions,Subscription care,GET,/api/subscription-plan-line-items/{id},Retrieve Subscription Plan Line Item,
+subscriptions,Subscription care,PUT,/api/subscription-plan-line-items/{id},Update Subscription Plan Line Item,
+subscriptions,Subscription care,PUT,/api/subscription-plan-line-items/{id}/sync,Sync Subscription Plan Line Item Price,
+subscriptions,Subscription care,GET,/api/subscription-plans,List Subscription Plans,
+subscriptions,Subscription care,GET,/api/subscription-plans/{id},Retrieve Subscription Plan,
+subscriptions,Subscription care,PUT,/api/subscription-plans/{id}/seats,Update Subscription Plan Seats,
+subscriptions,Subscription care,GET,/api/subscriptions,List Subscriptions,subscriptions_list
+subscriptions,Subscription care,POST,/api/subscriptions/batch,Batch Subscription Actions,
+subscriptions,Subscription care,DELETE,/api/subscriptions/{id},Delete Subscription,
+subscriptions,Subscription care,GET,/api/subscriptions/{id},Retrieve Subscription,subscriptions_get
+subscriptions,Subscription care,PUT,/api/subscriptions/{id}/auto-renew,Update Subscription Auto Renew,
+subscriptions,Subscription care,POST,/api/subscriptions/{id}/cancel,Cancel Subscription,
+subscriptions,Subscription care,GET,/api/subscriptions/{id}/invoices,List Subscription Invoices,
+subscriptions,Subscription care,PUT,/api/subscriptions/{id}/items,Update Subscription Items,
+subscriptions,Subscription care,POST,/api/subscriptions/{id}/portal,Create Subscription Portal,

@@ -22,3 +22,5 @@ If the developer asks to apply a new offer, check the approved sequence and read
 For existing offers, compare the complete baseline and draft, including nested IDs. Read `${CLAUDE_PLUGIN_ROOT}/references/updates.md`.
 
 When an operation fails or approval is withdrawn, pause and reconcile before suggesting a retry. Read `${CLAUDE_PLUGIN_ROOT}/references/recovery.md`.
+
+For a specific API operation, look up the matching rows in `${CLAUDE_PLUGIN_ROOT}/references/api.csv`. Blank tool cells mean no direct match was observed. Verify the current schema and permissions before use.

@@ -33,3 +33,5 @@ For included usage and overage, calculate both sides of each tier boundary. Read
 For pricing prepaid credits, distinguish pack quantity from balance units. Read `${CLAUDE_PLUGIN_ROOT}/references/allowances.md`.
 
 For one-off, perpetual or bespoke agreements, determine what outlives the payment. Read `${CLAUDE_PLUGIN_ROOT}/references/lasting-access.md`.
+
+For a specific API operation, look up the matching rows in `${CLAUDE_PLUGIN_ROOT}/references/api.csv`. Blank tool cells mean no direct match was observed. Verify the current schema and permissions before use.

@@ -76,4 +76,4 @@ The live check repeats the "never seen" case with a fresh ID, so you'll notice i
 - `owner` narrows the check to one customer. Without it, the check covers everything the grantee has.
 - Fail closed. "Couldn't confirm" (`503`) is different from "you haven't paid" (`403`).
 
-**Next:** Lesson 07 — Design and create Pro, coming in the next update.
+**Next:** [Lesson 07 — Design and create Pro](07-design-and-create-pro.md)

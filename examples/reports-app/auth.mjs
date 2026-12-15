@@ -38,6 +38,7 @@ export function userStore(file) {
   const failures = new Map()
   return {
     byId: id => users.find(user => user.id === id),
+    byEmail: email => users.find(user => user.email === normaliseEmail(email)),
     // Returns the new user, or a reason the form can show.
     async create({ name, email, password }) {
       name = String(name ?? '').trim().slice(0, 80)

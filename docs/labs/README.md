@@ -23,11 +23,11 @@ Run `sh scripts/lesson.sh NN` in the practice pane to start a lesson and check y
 | 05 | [Anatomy of an offer](05-anatomy-of-an-offer.md) | Find where £10 lives and why it reads 1000 |
 | 06 | [Who has access](06-who-has-access.md) | Tell an owner from a grantee, and a 404 from an outage |
 | **Sell one thing** | | |
-| 07 | Design and create Pro | Propose, approve and verify a catalogue change |
-| 08 | Protect the download | Gate a feature on the server |
-| 09 | Checkout as the signed-in user | Buy as yourself and wait for activation without retrying |
-| 10 | Hear from Salable: a public webhook | Receive, verify and deduplicate real events |
-| 11 | The billing page | Offer the portal, invoices, cancellation and renewal |
+| 07 | [Design and create Pro](07-design-and-create-pro.md) | Propose, approve and verify a catalogue change |
+| 08 | [Protect the download](08-protect-the-download.md) | Gate a feature on the server |
+| 09 | [Checkout as the signed-in user](09-checkout-as-yourself.md) | Buy as yourself and wait for activation without retrying |
+| 10 | [Hear from Salable: a public webhook](10-public-webhook.md) | Receive, verify and deduplicate real events |
+| 11 | [The billing page](11-billing-page.md) | Offer the portal, invoices, cancellation and renewal |
 | **More ways to charge** | | |
 | 12 | Seats: a seat is whatever you choose | Sell per person, per report, per device or per project |
 | 13 | Usage | Bill exports above an allowance, exactly once |

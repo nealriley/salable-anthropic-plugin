@@ -25,6 +25,13 @@ start() {
   done
   echo "Reports is running: $(origin)"
   [ "${CODESPACES:-}" = true ] && echo 'Open it from the Ports tab, or Ctrl+click the address. Keep the port private.'
+  # Codespaces makes a port private again when its server restarts. Deliveries then fail until it is public.
+  if curl -s --max-time 2 http://127.0.0.1:4319/healthz >/dev/null 2>&1 && [ "${CODESPACES:-}" = true ]; then
+    if ! sh scripts/port.sh status 2>/dev/null | grep -q '^4319 public'; then
+      echo 'The webhook receiver is running, but port 4319 is private, so Salable cannot reach it.'
+      echo 'When you are ready for deliveries: sh scripts/port.sh public 4319'
+    fi
+  fi
   return 0
 }
 stop() {

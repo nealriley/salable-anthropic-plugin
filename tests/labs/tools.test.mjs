@@ -106,6 +106,28 @@ test('the lesson runner reports what is missing, runs checks and records progres
   assert.deepEqual(events.map(e => [e.lesson, e.event, e.ok]), [['04', 'start', false], ['04', 'start', true], ['04', 'check', true], ['04', 'done', undefined]])
 })
 
+test('apply switches on a lesson\'s feature once, and the webhook secret prompt refuses to run without a terminal', () => {
+  const s = sandbox()
+  const lessons = join(s.dir, 'labs')
+  mkdirSync(lessons)
+  writeFileSync(join(lessons, '08-gate.md'), '<!-- lesson needs=key feature=gate -->\n# Lesson 08 — Gate\n')
+  writeFileSync(join(lessons, '09-checkout.md'), '<!-- lesson feature=checkout -->\n# Lesson 09 — Checkout\n')
+  writeFileSync(join(lessons, '05-read.md'), '# Lesson 05 — Read\n')
+  const env = { LESSONS_DIR: lessons, CLAUDE_CONFIG_DIR: s.config, PORT: '1' }
+  const first = sh('scripts/lesson.sh', ['08', 'apply'], env)
+  assert.match(first.stdout, /Switched on: gate\nStart the app to use it/)
+  assert.match(sh('scripts/lesson.sh', ['08', 'apply'], env).stdout, /gate is already on/)
+  sh('scripts/lesson.sh', ['09', 'apply'], env)
+  assert.equal(readState(env).features, 'gate,checkout')
+  const none = sh('scripts/lesson.sh', ['05', 'apply'], env)
+  assert.equal(none.status, 1)
+  assert.match(none.stderr, /nothing to switch on/)
+  const secretPrompt = sh('scripts/webhook-secret.sh', [], env, 'whsec_' + 'notreal\n')
+  assert.equal(secretPrompt.status, 1)
+  assert.match(secretPrompt.stderr, /practice pane/)
+  assert.equal(existsSync(join(s.config, 'lessons', 'webhook-secret')), false)
+})
+
 test('lesson state keeps IDs privately and refuses secrets', () => {
   const s = sandbox()
   const env = { CLAUDE_CONFIG_DIR: s.config }

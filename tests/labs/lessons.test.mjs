@@ -20,7 +20,7 @@ test('lessons are numbered without gaps, declare valid metadata and appear in th
     assert.match(source.split('\n')[1], new RegExp(`^# Lesson ${n} — `), file)
     assert.ok(index.includes(`](${file})`), file + ' is linked from the index')
     const m = meta(source)
-    for (const key of Object.keys(m)) assert.ok(['needs', 'check', 'live', 'quiz'].includes(key), `${file}: unknown ${key}`)
+    for (const key of Object.keys(m)) assert.ok(['needs', 'check', 'live', 'quiz', 'feature'].includes(key), `${file}: unknown ${key}`)
     for (const need of (m.needs ?? '').split(',').filter(Boolean)) assert.match(need, /^(key|app|billing|receiver|state:[a-z_]+)$/, file)
     for (const path of [m.check, m.live].filter(Boolean)) assert.ok(existsSync(path), `${file}: ${path} exists`)
     if (m.quiz) assert.ok(quizzes[n], `${file} has a quiz`)

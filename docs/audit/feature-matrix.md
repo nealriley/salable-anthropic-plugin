@@ -40,10 +40,28 @@ MCP covers the catalogue. The runtime half of an integration is REST only.
 7. **The official examples hardcode identities.** Each `Salable/examples` demo uses a fixed owner and grantee. They show the API calls clearly but skip the server-side identity checks this course teaches. That repository has no licence, so lessons should fetch a pinned commit rather than copy it.
 8. **Salable ships its own Claude Code plugin named `salable`.** It has one broad `salable-monetize` Skill on the same MCP endpoint. `install-workspace.sh` already refuses to run beside a second Salable server.
 
+## Verified while building lessons 07–11
+
+Exercised in Test Mode with a rehearsal product, a fresh `user_…` identity and a public receiver, then cleaned up.
+
+1. **Catalogue names are workspace-wide.** Creating a second entitlement called `csv_export` fails with "Entitlement name already exists". Reusing a line item slug fails with "The provided line item slugs are in use".
+2. **`plans_save` takes pounds and reads back pence.** A price saved as `10` reads back as `unitAmount: 1000`.
+3. **Checkout links grant nothing until paid.** `POST /api/checkout` returns a `checkout.stripe.com` address, and the access check stays unchanged.
+4. **Salable-only subscriptions work without Stripe.** `POST /api/subscriptions` is active immediately, grants entitlements and sends webhooks. Invoices and the portal answer `400`: "Salable only subscriptions do not have invoices". The portal also needs `features`.
+5. **Two ways to stop.** `PUT …/auto-renew?status=disable` sets `cancelAtPeriodEnd`, and access continues. `POST …/cancel` with `{}` ends access immediately, and the check returns `[]`.
+6. **Real webhook deliveries** carry `x-salable-event-id`, `x-salable-signature` (hex HMAC-SHA256 of `timestamp.body`), `x-salable-signature-alg` and `x-salable-timestamp` (ISO). So `examples/reports/webhook.mjs` is right to require the event ID header. The body is `{ id, type, data }`, where `type` uses dots (`subscription.created`), while the subscribable event list uses underscores.
+7. **Events name the owner by Salable's internal ID:** `data.subscription.ownerId` holds `owner_…`. `GET /api/owners/{id}` returns the app's own value.
+8. **Retries back off.** A delivery that got `404` (receiver down) was retried after about 2 minutes, then 4. Each attempt is visible in `GET /api/event-attempts`.
+9. **Resending** (`POST /api/destinations/{id}`) answered `500` while the first delivery was still in progress, and `204` afterwards.
+10. **Codespaces resets visibility.** Restarting the server behind a public port made it private again.
+11. **Stripe integration status.** This workspace reports its payment integration as `pending`, so a card checkout may not complete. Lessons 09 and 11 offer Salable-only subscriptions as a declared fallback.
+
 ## Not yet exercised
 
-- Any write: checkout link, cart, usage record, token consumption, subscription change, webhook destination, YAML import. Each needs an exact proposal and approval in Test Mode.
-- `@salable/sdk` calls, the six official example apps and webhook signature verification against a real delivery.
+- A paid Stripe test checkout, invoices for it, and the billing portal on a Stripe subscription.
+- Usage records, token consumption, seats and plan changes (lessons 12–15).
+- YAML import.
+- `@salable/sdk` calls and the six official example apps.
 - The 7 catalogue operations without MCP tools, including YAML import and export.
 
 ## Reproduce

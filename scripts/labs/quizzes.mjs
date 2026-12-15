@@ -130,6 +130,121 @@ export const quizzes = {
       wrong: { 0: 'flat_rate charges the same whatever the quantity.', 2: 'metered charges for what was used, after the period ends.' }
     }
   ],
+  '07': [
+    {
+      question: 'Your workspace already has a csv_export entitlement from another product. You create Pro and ask for a new entitlement called csv_export. What happens?',
+      options: ['A second csv_export is created for Pro', 'It fails: entitlement names are unique across the workspace', 'The old one is renamed'],
+      answer: 1,
+      why: 'Entitlement names, and line item slugs, are unique across your whole workspace. List them first, and reuse the existing one when it means the same right.',
+      wrong: { 0: 'Salable refuses with "Entitlement name already exists". Rights are shared across products, not copied into each one.', 2: 'Salable never renames your resources.' }
+    },
+    {
+      question: 'Two products both grant csv_export. Alex buys the cheaper one. What does your app’s export check see?',
+      options: ['csv_export, so Alex can export', 'Nothing, because the check is tied to one product', 'An error, because two products overlap'],
+      answer: 0,
+      why: 'Your app checks for a right, not a product. Any active plan that grants csv_export unlocks the export.',
+      wrong: { 1: 'The check asks about entitlements. It does not care which product granted them.', 2: 'Overlap is allowed and often intended, as with a bundle.' }
+    },
+    {
+      question: 'Claude saved Pro’s price as 10. Reading the plan back shows unitAmount 1000. Is that right?',
+      options: ['No, it costs £1,000', 'Yes: saving takes pounds and reading shows pence', 'No, it costs 10p'],
+      answer: 1,
+      why: 'Saving takes major units (pounds). Reading returns minor units (pence). 1000 pence is £10.00.',
+      wrong: { 0: 'unitAmount is in pence, so 1000 is £10.00.', 2: 'That would read back as 10.' }
+    }
+  ],
+  '08': [
+    {
+      question: 'With the gate on, Salable answers 404 to the access check for Alex. What should the app return for /export.csv?',
+      options: ['503, because Salable returned an error', '403: no access', '200, to be safe'],
+      answer: 1,
+      why: '404 means Salable has no rights for this grantee and owner. It is a normal "no", not an outage.',
+      wrong: { 0: 'That would tell everyone who hasn’t paid that Salable is down.', 2: 'That gives the paid feature away.' }
+    },
+    {
+      question: 'Salable times out. What does Reports return?',
+      options: ['403 CSV export needs Pro', '503: access could not be confirmed', '200, and it logs a warning'],
+      answer: 1,
+      why: 'Fail closed, and say why. A paying customer should see "try again", not "you haven’t paid".',
+      wrong: { 0: 'That tells paying customers they haven’t paid.', 2: 'That gives everyone the feature during an outage. Some products choose a grace period, but it has to be a deliberate decision.' }
+    },
+    {
+      question: 'Where does the gate get the grantee ID it sends to Salable?',
+      options: ['From a hidden field in the export link', 'From the signed-in session on the server', 'From a cookie the browser sets'],
+      answer: 1,
+      why: 'Only the server knows who is signed in. Anything the browser sends can be changed.',
+      wrong: { 0: 'Sam could put Alex’s ID in the link.', 2: 'The browser can set any cookie. The session cookie only points to the server’s record.' }
+    }
+  ],
+  '09': [
+    {
+      question: 'Alex returns from Stripe to /billing/return?status=success. Should the export unlock now?',
+      options: ['Yes, Stripe says it succeeded', 'Only once Salable’s check returns csv_export', 'Yes, but only for an hour'],
+      answer: 1,
+      why: 'Anyone can type the return address. Only Salable’s answer proves the subscription is active.',
+      wrong: { 0: 'The address is a page in the browser, not proof of payment.', 2: 'Time-limited trust is still trust in an address anyone can type.' }
+    },
+    {
+      question: 'The waiting page has shown "waiting" for 20 seconds. Alex clicks Upgrade again. What should happen?',
+      options: ['A second checkout starts', 'The app explains a checkout is in progress, and asks before starting another', 'The first payment is cancelled'],
+      answer: 1,
+      why: 'Two paid checkouts make two subscriptions and two charges. Never retry a purchase blindly. Check first.',
+      wrong: { 0: 'If the first payment went through, Alex now pays twice.', 2: 'The app cannot cancel a payment that may already have been made.' }
+    },
+    {
+      question: 'Someone edits the checkout form to add owner=user_sam. Who does the checkout create a subscription for?',
+      options: ['Sam', 'The signed-in user: the server ignores the field', 'Nobody, the request fails'],
+      answer: 1,
+      why: 'The owner, the grantee and the plan come from the server. The form posts nothing that decides them.',
+      wrong: { 0: 'That would let anyone buy, or start subscriptions, for someone else.', 2: 'Extra fields are simply ignored.' }
+    }
+  ],
+  '10': [
+    {
+      question: 'A request to your public /webhooks/salable looks exactly like Salable’s, but its signature is wrong. What do you answer?',
+      options: ['200, and process it', '401, and do nothing', '200, and ignore it'],
+      answer: 1,
+      why: 'Only the signature proves the request came from Salable. Refuse it, and change nothing.',
+      wrong: { 0: 'Anyone who knows your address could then grant themselves access.', 2: 'Refuse it clearly. A 401 also shows up in your logs as a refusal.' }
+    },
+    {
+      question: 'Salable delivers subscription.created with an event ID you have already handled. What do you do?',
+      options: ['Process it again', 'Answer 200 and do nothing', 'Answer 409 so Salable stops'],
+      answer: 1,
+      why: 'Deliveries can repeat. Acknowledge them so Salable stops retrying, and act only on the first.',
+      wrong: { 0: 'You could send two welcome emails, or count something twice.', 2: 'Anything other than 2xx makes Salable try again.' }
+    },
+    {
+      question: 'A subscription event names its owner as owner_…. Your users are user_…. How does the receiver find the user?',
+      options: ['GET /api/owners/{id} and read value', 'Strip "owner_" and add "user_"', 'It can’t'],
+      answer: 0,
+      why: 'Events use Salable’s internal owner ID. Looking it up returns the value your app sent at checkout.',
+      wrong: { 1: 'They are different IDs, not different spellings of the same one.', 2: 'One read of the owner gives you your own ID.' }
+    }
+  ],
+  '11': [
+    {
+      question: 'Alex chooses "stop renewing" today. Can Alex still export tomorrow?',
+      options: ['Yes, until the end of the period already paid for', 'No, it ends at once', 'Only after paying again'],
+      answer: 0,
+      why: 'Stopping renewal keeps the subscription active until the period ends. "Cancel now" ends it immediately.',
+      wrong: { 1: 'That is "cancel now", a different call.', 2: 'Alex has already paid for this period.' }
+    },
+    {
+      question: 'A forged form asks Alex’s billing page to cancel Sam’s subscription. What happens?',
+      options: ['Sam’s subscription is cancelled', '404: the app checks the subscription belongs to the signed-in user first', 'Salable refuses it'],
+      answer: 1,
+      why: 'Your secret key can cancel any subscription. The app must check ownership itself before calling Salable.',
+      wrong: { 0: 'Only if the app forgets to check.', 2: 'Salable sees your app’s key, which is allowed to do anything. It cannot tell Alex from Sam.' }
+    },
+    {
+      question: 'Why does a Salable-only test subscription have no invoices or payment portal?',
+      options: ['It was created without Stripe, so there is nothing to bill', 'It is broken', 'Invoices take a day to appear'],
+      answer: 0,
+      why: 'Salable-only subscriptions grant rights without a payment. Stripe holds the invoices and the card details.',
+      wrong: { 1: 'It grants rights and sends webhooks like any other subscription.', 2: 'There will never be any: nothing was charged.' }
+    }
+  ],
   '06': [
     {
       question: 'Your app checks a brand new user that Salable has never seen. What comes back?',

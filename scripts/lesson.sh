@@ -3,6 +3,7 @@
 #   sh scripts/lesson.sh list               lessons, and which ones you have finished
 #   sh scripts/lesson.sh NN                 start lesson NN: what it needs and what is missing
 #   sh scripts/lesson.sh NN check [--live]  run its checks and quiz; --live also checks your app and Test Mode workspace
+#   sh scripts/lesson.sh NN apply           switch on the app feature this lesson adds, and restart the app
 #   sh scripts/lesson.sh NN done            mark lesson NN finished
 # A lesson declares what it needs on its first line, for example:
 #   <!-- lesson needs=key,app check=tests/labs/l04.test.mjs live=scripts/labs/l04.live.mjs quiz=yes -->
@@ -27,7 +28,7 @@ health() { curl -s --max-time 3 "http://127.0.0.1:$1/healthz" 2>/dev/null; }
 need() { # NAME: prints a tick or a cross and a hint, and returns 1 when missing
   case $1 in
     key) case ${SALABLE_API_KEY:-} in sk_test_?*) echo '  ✓ Test Mode key' ;; *) echo '  ✗ Test Mode key: restart with sh scripts/setup.sh and supply your sk_test_ key'; return 1 ;; esac ;;
-    app) if health "$port" >/dev/null; then echo '  ✓ Reports app is running'; else echo "  ✗ Reports app: run  node examples/reports-app/server.mjs  in another pane"; return 1; fi ;;
+    app) if health "$port" >/dev/null; then echo '  ✓ Reports app is running'; else echo "  ✗ Reports app: start it from the practice pane: sh scripts/app.sh start"; return 1; fi ;;
     billing) if health "$port" | grep -q '"billing":true'; then echo '  ✓ Reports app is connected to Salable'; else echo '  ✗ Salable is not connected to the app yet: see lesson 08'; return 1; fi ;;
     receiver) if health 4319 >/dev/null; then echo '  ✓ Webhook receiver is running'; else echo '  ✗ Webhook receiver: see lesson 10'; return 1; fi ;;
     state:*) item=${1#state:}; if node scripts/labs/state.mjs has "$item"; then echo "  ✓ $item from an earlier lesson"; else echo "  ✗ $item: finish the lesson that creates it first"; return 1; fi ;;
@@ -36,7 +37,7 @@ need() { # NAME: prints a tick or a cross and a hint, and returns 1 when missing
 }
 
 case ${1:-} in
-  ''|-h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2 ;;
+  ''|-h|--help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2 ;;
   list)
     for f in "$lessons"/[0-9][0-9]-*.md; do
       [ -f "$f" ] || continue
@@ -92,7 +93,17 @@ case ${1:-} in
         if [ "$ok" != true ]; then exit 1
         elif [ "$pending" = true ]; then echo 'Answer the quiz before marking the lesson done.'
         else echo "Finished? Mark it: sh scripts/lesson.sh $n done"; fi ;;
+      apply)
+        feature=$(meta "$f" feature)
+        [ -n "$feature" ] || { echo 'This lesson has nothing to switch on.' >&2; exit 1; }
+        current=$(node scripts/labs/state.mjs get features 2>/dev/null || true)
+        case ",$current," in
+          *",$feature,"*) echo "$feature is already on." ;;
+          *) node scripts/labs/state.mjs set features "${current:+$current,}$feature"; echo "Switched on: $feature" ;;
+        esac
+        record "$n" apply true "$feature"
+        if health "$port" >/dev/null; then sh scripts/app.sh restart; else echo 'Start the app to use it: sh scripts/app.sh start'; fi ;;
       done) record "$n" done; echo "Lesson $n marked done. Next: sh scripts/lesson.sh $(number $((${n#0} + 1)))" ;;
-      *) echo 'Use start, check or done.' >&2; exit 2 ;;
+      *) echo 'Use start, check, apply or done.' >&2; exit 2 ;;
     esac ;;
 esac

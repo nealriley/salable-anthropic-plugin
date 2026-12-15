@@ -141,13 +141,16 @@ export function createApp({ origin = appOrigin(), alsoAccept = [], users = userS
       }
       if (req.method === 'GET' && path === '/export.csv') {
         // The decision is made here, on the server, for the signed-in user. Hiding the link is not enough.
+        let allowed
         if (billing) {
-          let allowed
           try { allowed = await billing.canExport(user) } catch { return send(503, page('Unavailable', '<h1>Access could not be confirmed</h1><p>Try again shortly.</p>', user)) }
           if (!allowed) return send(403, page('Pro required', '<h1>CSV export needs Pro</h1><p>You can still read the report.</p>', user))
         }
         res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="monthly-orders.csv"' })
-        return res.end(csv())
+        res.end(csv())
+        // Lesson 13: count the export after it has been delivered. Billing never holds up the download.
+        try { await billing?.exported?.(user, allowed) } catch (error) { console.error('Usage:', error.message) }
+        return
       }
       if (billing?.route) {
         const handled = await billing.route({ req, res, path, user, readForm, send, redirect, page: (t, b) => page(t, b, user) })

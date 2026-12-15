@@ -56,10 +56,24 @@ Exercised in Test Mode with a rehearsal product, a fresh `user_…` identity and
 10. **Codespaces resets visibility.** Restarting the server behind a public port made it private again.
 11. **Stripe integration status.** This workspace reports its payment integration as `pending`, so a card checkout may not complete. Lessons 09 and 11 offer Salable-only subscriptions as a declared fallback.
 
+## Verified while building lessons 12–15
+
+1. **Seats.** A per-seat subscription created with no grantee gets an empty group, found with `GET /api/groups?owner=…`. The group's size limit is the seat quantity. Adding past it answers `400` with "This group has reached its maximum number of grantees (N) allowed by its plans". A replace keeps the count. `PUT /api/subscription-plans/{id}/seats` refuses to go below the number of members.
+2. **A seat can be anything.** `report_…` and `device_…` grantees added to a team's group received the team's rights immediately.
+3. **`GET /api/subscriptions` accepts `expand=subscriptionPlans`**, which returns each plan's `planId`, `seats` and `groupId`.
+4. **New line items reach only new subscriptions.** After Pro gained a meter, a token line item and a new entitlement, an earlier subscriber received the entitlement at once but no meter and no credits. Their usage answered `404`.
+5. **The access check lists meters and tokens** as `{ type: 'meter' | 'token', value }`, alongside entitlements.
+6. **Usage is queued.** `POST /api/usage/record` answers `204`, and `usage-records` showed the count about 30 seconds later. `usage-records` requires `meterSlug` and `status` (for example `status=current`). Without them it answers `400`.
+7. **Idempotency.** The same key and body answers `204` with `idempotent-replayed: true` and counts once. The same key with a different body answers `409`.
+8. **Usage after a plan change is dropped silently.** After Pro was replaced with Team, usage to Pro's meter still answered `204`, and the count never moved.
+9. **Token overage.** With 40 credits left, spending 45 answered `204` and left −5. The next spend answered `422 Insufficient token balance`.
+10. **Plan change.** `PUT /api/subscriptions/{id}/items` with `replace` keeps the owner, the group, the expiry and the leftover credits (their source becomes `null`). Rights swap at once.
+11. **Tool gap found in rehearsal.** An empty shell variable shifted `--grantee` into `--owner`, creating a subscription owned by `--grantee`. `scripts/labs/test-subscription.mjs` now refuses flag values that start with `--`.
+
 ## Not yet exercised
 
 - A paid Stripe test checkout, invoices for it, and the billing portal on a Stripe subscription.
-- Usage records, token consumption, seats and plan changes (lessons 12–15).
+- Buying a one-off credit pack.
 - YAML import.
 - `@salable/sdk` calls and the six official example apps.
 - The 7 catalogue operations without MCP tools, including YAML import and export.

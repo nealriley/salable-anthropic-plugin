@@ -5,7 +5,7 @@ import { createServer } from 'node:http'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readState, stateDir } from '../../scripts/labs/state.mjs'
-import { appOrigin, createApp, proxyOrigins } from './app.mjs'
+import { appOrigin, createApp, proxyOrigins, report } from './app.mjs'
 import { userStore } from './auth.mjs'
 import { createBilling } from './billing.mjs'
 import { salableClient } from './salable.mjs'
@@ -27,7 +27,9 @@ if (features.size) {
     console.error('Salable features are switched on but missing ' + missing.join(' and ') + '. Starting without them.')
   } else {
     salable = salableClient({ key: process.env.SALABLE_API_KEY })
-    billing = createBilling({ salable, origin, store, features, config: { proPlanId: state.pro_plan_id, teamPlanId: state.team_plan_id, entitlement: state.entitlement ?? 'csv_export' } })
+    // Plan IDs and slugs come from lesson state: each workspace chooses its own (slugs are unique per workspace).
+    const config = { proPlanId: state.pro_plan_id, teamPlanId: state.team_plan_id, entitlement: state.entitlement ?? 'csv_export', seatSlug: state.seat_slug, meterSlug: state.meter_slug, tokenSlug: state.token_slug }
+    billing = createBilling({ salable, origin, store, features, users, report, config })
   }
 }
 

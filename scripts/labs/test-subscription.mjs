@@ -1,17 +1,25 @@
 // Create a Salable-only Test Mode subscription: no Stripe, no card, no invoices.
 // Use it when a lesson needs a subscriber and a card checkout is not the point, or Stripe is not connected.
-//   node scripts/labs/test-subscription.mjs --plan PLAN_ID --owner OWNER --grantee GRANTEE [--quantity SLUG=N] [--yes]
+//   node scripts/labs/test-subscription.mjs --plan PLAN_ID --owner OWNER [--grantee GRANTEE] [--quantity SLUG=N] [--yes]
+// Leave out --grantee for a per-seat plan: Salable creates an empty group for the owner to fill.
 // It shows exactly what it will create and asks first. Salable-only subscriptions are real Test Mode
 // records: they grant entitlements and send webhooks like any other subscription.
 import { createInterface } from 'node:readline/promises'
 import { salableClient } from '../../examples/reports-app/salable.mjs'
 
 const args = process.argv.slice(2)
-const flag = name => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : undefined }
+const flag = name => {
+  const i = args.indexOf('--' + name)
+  if (i < 0) return undefined
+  const value = args[i + 1]
+  // An empty shell variable shifts the next flag into this one's place. Refuse instead of guessing.
+  if (!value || value.startsWith('--')) { console.error(`--${name} needs a value.`); process.exit(2) }
+  return value
+}
 const plan = flag('plan'), owner = flag('owner'), grantee = flag('grantee')
 const quantities = args.flatMap((a, i) => (a === '--quantity' ? [args[i + 1]] : []))
-if (!plan?.startsWith('plan_') || !owner || !grantee) {
-  console.error('Usage: node scripts/labs/test-subscription.mjs --plan PLAN_ID --owner OWNER --grantee GRANTEE [--quantity SLUG=N] [--yes]')
+if (!plan?.startsWith('plan_') || !owner) {
+  console.error('Usage: node scripts/labs/test-subscription.mjs --plan PLAN_ID --owner OWNER [--grantee GRANTEE] [--quantity SLUG=N] [--yes]')
   process.exit(2)
 }
 const metadata = {}
@@ -20,7 +28,7 @@ for (const q of quantities) {
   if (!/^[a-z0-9_]+$/.test(slug) || !(Number(n) >= 1)) { console.error('Use --quantity slug=number'); process.exit(2) }
   metadata[slug] = { quantity: Number(n) }
 }
-const body = { owner, interval: 'month', intervalCount: 1, plans: [{ planId: plan, grantee, ...(quantities.length && { metadata }) }] }
+const body = { owner, interval: 'month', intervalCount: 1, plans: [{ planId: plan, ...(grantee && { grantee }), ...(quantities.length && { metadata }) }] }
 console.log('This creates a Salable-only subscription in your Test Mode workspace:')
 console.log(JSON.stringify(body, null, 2))
 if (!args.includes('--yes')) {

@@ -21,7 +21,8 @@ export function salableClient({ key, send = fetch, base = 'https://salable.app',
     const text = await response.text()
     let parsed = null
     if (text) { try { parsed = JSON.parse(text) } catch { parsed = text } }
-    return { status: response.status, body: parsed }
+    // replayed: Salable recognised the Idempotency-Key and did not do the work again.
+    return { status: response.status, body: parsed, ...(response.headers.get('idempotent-replayed') === 'true' && { replayed: true }) }
   }
   return {
     request,

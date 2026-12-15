@@ -245,6 +245,98 @@ export const quizzes = {
       wrong: { 1: 'It grants rights and sends webhooks like any other subscription.', 2: 'There will never be any: nothing was charged.' }
     }
   ],
+  '12': [
+    {
+      question: 'A team has 2 seats, both taken. The admin tries to add a third person. Who stops it?',
+      options: ['Salable refuses, and the app shows its message', 'Nobody: Salable adds a seat and charges more', 'Only the app, by counting members'],
+      answer: 0,
+      why: 'Salable enforces the seat limit for the group. The app asks and shows the answer, so it can never disagree with Salable.',
+      wrong: { 1: 'Seats change only when someone changes the quantity.', 2: 'A count kept only in the app can drift from Salable’s.' }
+    },
+    {
+      question: 'You sell Reports per report instead of per person. What goes in the team’s group?',
+      options: ['The report IDs, such as report_quarterly_sales', 'The people who read the reports', 'Nothing: per-report plans have no group'],
+      answer: 0,
+      why: 'A grantee can be anything with an ID. Put whatever you charge per in the group, and check that ID when it is used.',
+      wrong: { 1: 'That is per person, a different product.', 2: 'Every per-seat plan has a group. What fills it is your choice.' }
+    },
+    {
+      question: 'Alex’s team pays for Team. Alex is the admin but has not added themselves. Can Alex export?',
+      options: ['Yes, the admin always can', 'No: paying is not holding a seat', 'Only from the Teams page'],
+      answer: 1,
+      why: 'The owner pays. Rights go to grantees in the group. Adding the admin uses a seat like anyone else.',
+      wrong: { 0: 'Owner and grantee are different roles. Being the admin grants nothing by itself.', 2: 'The export checks the same rights wherever it is opened.' }
+    }
+  ],
+  '13': [
+    {
+      question: 'The app records an export, the connection drops and it sends the same request with the same Idempotency-Key. How many exports are billed?',
+      options: ['One', 'Two', 'None, because the first failed'],
+      answer: 0,
+      why: 'Salable recognises the key and does the work once. The retry is marked idempotent-replayed: true.',
+      wrong: { 1: 'That is what happens without a key, or with a new key on each try.', 2: 'The first may well have arrived. The key makes the retry safe either way.' }
+    },
+    {
+      question: 'Salable is down when Alex exports. What should Reports do?',
+      options: ['Refuse the download until billing works', 'Deliver the CSV, keep the usage record and retry it later', 'Deliver the CSV and forget the record'],
+      answer: 1,
+      why: 'Access was already confirmed. The record can follow later, with the same key, so it still counts once.',
+      wrong: { 0: 'That punishes a paying customer for your billing system’s problem.', 2: 'That gives away what the price says should be charged.' }
+    },
+    {
+      question: 'Usage to a meter answers 204. What does that prove?',
+      options: ['The export is on the next invoice', 'Salable queued the request', 'The meter is on the customer’s plan'],
+      answer: 1,
+      why: 'Recording is queued. In rehearsal, usage on a meter the plan no longer had got 204 and was never counted. Read usage-records to confirm.',
+      wrong: { 0: 'Only if the meter applies and the queue counts it.', 2: 'Check the access response for { type: "meter" } instead.' }
+    }
+  ],
+  '14': [
+    {
+      question: 'Alex has 1 credit. The app asks Salable to spend 2. What does Salable do?',
+      options: ['Refuses with 422', 'Spends 2, leaving −1 as an overage', 'Spends 1 and refuses the rest'],
+      answer: 1,
+      why: 'A positive balance may go below zero. Only at zero or below does Salable refuse. Check the balance first if you never want to overspend.',
+      wrong: { 0: 'That happens only once the balance is already at or below zero.', 2: 'Salable spends the full amount and records the difference as an overage.' }
+    },
+    {
+      question: 'Alex double-clicks "AI summary". How does Reports spend credits once?',
+      options: ['The form carries a request ID, used as the Idempotency-Key', 'It disables the button with JavaScript', 'It waits a second between requests'],
+      answer: 0,
+      why: 'Both submissions carry the same ID, so Salable treats the second as the same request.',
+      wrong: { 1: 'Helpful, but a reload or a second tab still sends twice.', 2: 'Timing hides the problem without fixing it.' }
+    },
+    {
+      question: 'What is the difference between usage (lesson 13) and credits (lesson 14)?',
+      options: ['Usage is billed afterwards; credits are paid for first and spent', 'None: both are billed at the end of the month', 'Credits are free'],
+      answer: 0,
+      why: 'Usage reports what happened, and the invoice charges for it. Credits are a balance the customer already has, and you spend from it.',
+      wrong: { 1: 'Credits are part of what the customer has already paid for.', 2: 'Credits are included in Pro’s price, or sold in packs.' }
+    }
+  ],
+  '15': [
+    {
+      question: 'Alex switches a Pro subscription to Team. Who owns it afterwards?',
+      options: ['Alex’s user ID, unchanged', 'A new team ID', 'Nobody until Alex creates a team'],
+      answer: 0,
+      why: 'A replace keeps the owner and the group. If teams are likely, make the owner a workspace from the start.',
+      wrong: { 1: 'Salable does not invent owners. The owner stays what the app first sent.', 2: 'The subscription stays active throughout.' }
+    },
+    {
+      question: 'Right after the switch, which rights does Alex have?',
+      options: ['Pro’s and Team’s together until renewal', 'Team’s only: csv_export and team_reports', 'None until the next billing period'],
+      answer: 1,
+      why: 'Rights swap at once. ai_summary went with Pro.',
+      wrong: { 0: 'The old plan is replaced, not kept alongside.', 2: 'The switch takes effect immediately. Proration only decides the charge.' }
+    },
+    {
+      question: 'Why replace the plan instead of cancelling Pro and buying Team?',
+      options: ['One subscription, no gap in access, and a prorated charge', 'Cancelling is not allowed', 'It is cheaper for you'],
+      answer: 0,
+      why: 'Replacing keeps the subscription, the group and the billing period. Stripe adjusts the charge as the proration value says.',
+      wrong: { 1: 'Cancelling works. It is just a worse experience, and leaves two subscriptions in the history.', 2: 'The customer pays the same either way. What changes is how smooth the move is.' }
+    }
+  ],
   '06': [
     {
       question: 'Your app checks a brand new user that Salable has never seen. What comes back?',

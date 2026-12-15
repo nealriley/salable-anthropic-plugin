@@ -37,6 +37,18 @@ export async function app(path = '/healthz', port = process.env.PORT ?? 4318) {
   }
 }
 
+export function appData() {
+  const file = root + 'examples/reports-app/.data/app.json'
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { teams: [], jobs: {}, events: [] }
+}
+
+export async function plan(id) {
+  const result = await salable(`/api/plans/${encodeURIComponent(id)}?expand=entitlements,lineItems`)
+  if (result.status !== 200) return undefined
+  const p = result.body.data
+  return { ...p, rights: p.entitlements.data.map(e => e.name), items: p.lineItems.data.filter(li => !li.archivedAt) }
+}
+
 export function accounts() {
   const file = root + 'examples/reports-app/.data/users.json'
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []

@@ -2,18 +2,24 @@
 //   gate (08)      /export.csv asks Salable whether the signed-in user has csv_export
 //   checkout (09)  "Upgrade to Pro" starts a Stripe checkout for the signed-in user
 //   billing (11)   /billing: renewal, cancellation, payment details and invoices
-// Lesson 10's webhook receiver lives in webhooks.mjs. Later lessons add seats, usage and credits.
+//   seats (12)     /team: teams buy Team by the seat (seats.mjs)
+//   usage (13)     each export is counted on the payer's meter (metering.mjs)
+//   credits (14)   AI summaries spend prepaid credits (metering.mjs)
+//   upgrade (15)   switch a Pro subscription to Team
+// Lesson 10's webhook receiver lives in webhooks.mjs.
+import { createMetering } from './metering.mjs'
 import { SalableUnavailable } from './salable.mjs'
+import { createSeats } from './seats.mjs'
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const PENDING_MINUTES = 30
 
-export function createBilling({ salable, origin, config, store, features, now = Date.now, log = console.log }) {
+export function createBilling({ salable, origin, config, store, features, users, report, now = Date.now, log = console.log }) {
   const on = name => features.has(name)
   const entitlement = config.entitlement ?? 'csv_export'
 
   // The owners whose subscriptions can give this user rights: themselves, and any team they belong to.
-  const ownersFor = user => [user.id, ...store.teamsOf(user.id).map(team => team.id)]
+  const ownersFor = user => [...new Set([user.id, ...store.teamsOf(user.id).map(team => team.id)])]
 
   async function rights(granteeId, owner, trace) {
     const result = await salable.get('/api/entitlements/check', { granteeId, owner })
@@ -25,31 +31,39 @@ export function createBilling({ salable, origin, config, store, features, now = 
     return result.body.data.entitlements
   }
 
+  // Returns the owner whose subscription grants the export (so usage is billed to them), or false.
   async function canExport(user, trace) {
     for (const owner of ownersFor(user)) {
       const granted = await rights(user.id, owner, trace)
-      if (granted.some(e => e.type === 'entitlement' && e.value === entitlement)) return true
+      if (granted.some(e => e.type === 'entitlement' && e.value === entitlement)) return owner
     }
     return false
   }
 
   async function subscriptionsOf(owner) {
-    const result = await salable.get('/api/subscriptions', { owner, limit: 25 })
+    // expand=subscriptionPlans adds each subscription's plans, with their seats and group.
+    const result = await salable.get('/api/subscriptions', { owner, limit: 25, expand: 'subscriptionPlans' })
     if (result.status !== 200 || !Array.isArray(result.body?.data)) throw new SalableUnavailable('Subscriptions answered ' + result.status)
-    return result.body.data
+    return result.body.data.map(s => ({ ...s, plans: s.subscriptionPlans?.data ?? [] }))
   }
   const live = s => ['active', 'trialing', 'past_due'].includes(s.status)
+  const seats = createSeats({ salable, origin, config, store, users, subscriptionsOf, log })
+  const metering = createMetering({ salable, config, store, features, rights, ownersFor, report, log, now })
 
   async function home(user) {
-    if (!on('checkout')) return on('gate') ? '<p class="note">CSV export is part of Pro.</p>' : ''
-    let pro
-    try { pro = await canExport(user) } catch { return '<p class="note">Billing is unavailable right now.</p>' }
-    if (pro) {
+    const teams = on('seats') ? '<p><a href="/team">Teams</a></p>' : ''
+    if (!on('checkout')) return (on('gate') ? '<p class="note">CSV export is part of Pro.</p>' : '') + teams
+    let owner
+    try { owner = await canExport(user) } catch { return '<p class="note">Billing is unavailable right now.</p>' }
+    if (owner) {
       store.setPending(user.id, undefined)
-      return `<p>✓ You have Pro.${on('billing') ? ' <a href="/billing">Billing</a>' : ''}</p>`
+      // After lesson 15 the user's own ID can own a Team subscription, so ask the store, not the ID.
+      const team = store.teamById(owner)
+      const via = team ? `Your seat in ${escape(team.name)} includes the export` : 'You have Pro'
+      return `<p>✓ ${via}.${on('billing') ? ' <a href="/billing">Billing</a>' : ''}</p>${teams}${await metering.home(user, owner).catch(() => '')}`
     }
     return `<form method="post" action="/checkout"><button>Upgrade to Pro · £10 a month</button></form>
-<p class="note">Test Mode: pay with card 4242 4242 4242 4242, any future date and any CVC.</p>`
+<p class="note">Test Mode: pay with card 4242 4242 4242 4242, any future date and any CVC.</p>${teams}`
   }
 
   const checkoutPage = (title, body) => [title, body]
@@ -116,7 +130,8 @@ ${told ? `<p class="note">Salable's webhook arrived at ${escape(told.receivedAt)
       const actions = live(s) ? `
 <form class="inline" method="post" action="/billing/renewal"><input type="hidden" name="id" value="${escape(s.id)}"><input type="hidden" name="to" value="${s.cancelAtPeriodEnd ? 'enable' : 'disable'}"><button>${s.cancelAtPeriodEnd ? 'Keep renewing' : 'Stop renewing'}</button></form>
 <form class="inline" method="post" action="/billing/portal"><input type="hidden" name="id" value="${escape(s.id)}"><button>Payment details</button></form>
-<form class="inline" method="post" action="/billing/cancel"><input type="hidden" name="id" value="${escape(s.id)}"><button>Cancel now</button></form>` : ''
+<form class="inline" method="post" action="/billing/cancel"><input type="hidden" name="id" value="${escape(s.id)}"><button>Cancel now</button></form>
+${on('upgrade') && config.teamPlanId && s.plans.some(p => p.planId === config.proPlanId) ? `<form method="post" action="/billing/upgrade"><input type="hidden" name="id" value="${escape(s.id)}"><label>Switch to Team with <input name="seats" type="number" min="1" max="10" value="3"> seats</label> <button>Switch</button></form>` : ''}` : ''
       let invoices = ''
       if (s.isSalableOnly) invoices = '<p class="note">Created without Stripe, so there are no invoices or payment details.</p>'
       else {
@@ -129,7 +144,8 @@ ${told ? `<p class="note">Salable's webhook arrived at ${escape(told.receivedAt)
           return `<li>${link?.startsWith('https://') ? `<a href="${escape(link)}">${label}</a>` : label}</li>`
         }).join('') + '</ul>' : '<p class="note">No invoices yet.</p>'
       }
-      return `<section><h2>${escape(s.status)} · every ${s.intervalCount > 1 ? s.intervalCount + ' ' : ''}${escape(s.interval)}</h2><p>${renewal}</p>${actions}${invoices}</section>`
+      const names = s.plans.map(p => (p.planId === config.proPlanId ? 'Pro' : p.planId === config.teamPlanId ? `Team, ${p.seats} seats` : 'Other plan')).join(', ')
+      return `<section><h2>${escape(names || 'Subscription')} · ${escape(s.status)} · every ${s.intervalCount > 1 ? s.intervalCount + ' ' : ''}${escape(s.interval)}</h2><p>${renewal}</p>${actions}${invoices}</section>`
     }))
     return checkoutPage('Billing', '<h1>Billing</h1>' + rows.join(''))
   }
@@ -139,6 +155,27 @@ ${told ? `<p class="note">Salable's webhook arrived at ${escape(told.receivedAt)
     const sub = (await manageable(user)).find(s => s.id === id)
     if (!sub) throw Object.assign(Error('Not your subscription'), { status: 404 })
     return sub
+  }
+
+  // Lesson 15: replace Pro with Team on the same subscription. Salable keeps the owner and the group,
+  // so the payer becomes the team (here, the user's own ID) and they keep their seat.
+  async function upgrade(user, fields) {
+    const sub = await owned(user, fields.get('id'))
+    if (!sub.plans.some(p => p.planId === config.proPlanId)) return ['Switch plan', '<h1>This subscription is not on Pro</h1><p><a href="/billing">Back</a></p>']
+    const quantity = Math.max(1, Math.min(10, Number.parseInt(fields.get('seats'), 10) || 1))
+    const body = {
+      items: [{ action: 'replace', planId: config.proPlanId, newPlanId: config.teamPlanId, metadata: { [config.seatSlug ?? 'team_seats']: { quantity } } }],
+      // Proration decides what Stripe charges for the rest of this period. Salable-only subscriptions have none.
+      ...(sub.isSalableOnly ? {} : { proration: 'create_prorations' })
+    }
+    const result = await salable.put(`/api/subscriptions/${encodeURIComponent(sub.id)}/items`, body)
+    if (result.status === 400 || result.status === 409) return ['Switch plan', `<h1>Salable refused the switch</h1><p>${escape(result.body?.title ?? '')}</p><p><a href="/billing">Back</a></p>`]
+    if (result.status !== 204 && result.status !== 200) throw new SalableUnavailable('Plan change answered ' + result.status)
+    const owner = user.id
+    const team = store.teamById(owner) ?? { id: owner, name: `${user.name}'s team`, admin: user.id, members: [user.id] }
+    store.saveTeam(team)
+    log(`${new Date(now()).toISOString()} plan change ${sub.id}: Pro → Team (${quantity} seats)`)
+    return ['Switched to Team', `<h1>You are on Team</h1><p>${quantity} seats. You keep your seat; add colleagues on the <a href="/team">Teams</a> page.</p><p class="note">AI credits and usage were part of Pro, so they stop with it.</p>`]
   }
 
   async function route({ req, res, path, user, readForm, send, redirect, page }) {
@@ -152,6 +189,9 @@ ${told ? `<p class="note">Salable's webhook arrived at ${escape(told.receivedAt)
         return html(await returned({ user, query: new URL(req.url, origin).searchParams }))
       }
       if (on('billing') && req.method === 'GET' && path === '/billing') return html(await billingPage({ user }))
+      if (on('upgrade') && req.method === 'POST' && path === '/billing/upgrade') return html(await upgrade(user, await readForm(req)))
+      if (on('seats')) { const handled = await seats.route({ req, path, user, readForm, send, redirect, page }); if (handled !== false) return handled }
+      { const handled = await metering.route({ req, path, user, readForm, send, page }); if (handled !== false) return handled }
       if (on('billing') && req.method === 'POST' && ['/billing/renewal', '/billing/portal', '/billing/cancel'].includes(path)) {
         const fields = await readForm(req)
         const sub = await owned(user, fields.get('id'))
@@ -198,14 +238,14 @@ ${sub.cancelAtPeriodEnd ? '' : `<form class="inline" method="post" action="/bill
     if (!on('gate')) return true
     const trace = []
     try {
-      const allowed = await canExport(user, trace)
-      log(`${new Date(now()).toISOString()} export ${user.id} → ${allowed ? 'allowed' : 'refused'} (Salable check, ${trace.join('; ')})`)
-      return allowed
+      const owner = await canExport(user, trace)
+      log(`${new Date(now()).toISOString()} export ${user.id} → ${owner ? 'allowed' : 'refused'} (Salable check, ${trace.join('; ')})`)
+      return owner
     } catch (error) {
       log(`${new Date(now()).toISOString()} export ${user.id} → could not confirm (${trace.join('; ') || error.message})`)
       throw error
     }
   }
 
-  return { canExport: exportAllowed, home, route, ownersFor, rights, subscriptionsOf }
+  return { canExport: exportAllowed, exported: (user, owner) => (typeof owner === 'string' ? metering.exported(user, owner) : undefined), home, route, ownersFor, rights, subscriptionsOf }
 }

@@ -29,10 +29,10 @@ Run `sh scripts/lesson.sh NN` in the practice pane to start a lesson and check y
 | 10 | [Hear from Salable: a public webhook](10-public-webhook.md) | Receive, verify and deduplicate real events |
 | 11 | [The billing page](11-billing-page.md) | Offer the portal, invoices, cancellation and renewal |
 | **More ways to charge** | | |
-| 12 | Seats: a seat is whatever you choose | Sell per person, per report, per device or per project |
-| 13 | Usage | Bill exports above an allowance, exactly once |
-| 14 | Credits | Spend prepaid AI-summary credits safely |
-| 15 | Change plan | Upgrade from Pro to Team and check what changes |
+| 12 | [Seats: a seat is whatever you choose](12-seats.md) | Sell per person, per report, per device or per project |
+| 13 | [Usage: charge for what's used](13-usage.md) | Bill exports above an allowance, exactly once |
+| 14 | [Credits: paid in advance](14-credits.md) | Spend prepaid AI-summary credits safely |
+| 15 | [Change plan](15-change-plan.md) | Upgrade from Pro to Team and check what changes |
 | **Operate** | | |
 | 16 | Diagnose a missing export | Find the first record that disagrees |
 | 17 | Before you go live | Know what changes in Live Mode |

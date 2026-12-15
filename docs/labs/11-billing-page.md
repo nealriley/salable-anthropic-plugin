@@ -67,4 +67,4 @@ It lists each of your users' subscriptions with their renewal state, and their i
 - Confirm that a subscription belongs to the signed-in user before acting on it.
 - The portal and invoices exist only for subscriptions paid through Stripe.
 
-**Next:** Lesson 12 — Seats: a seat is whatever you choose, coming in the next update.
+**Next:** [Lesson 12 — Seats: a seat is whatever you choose](12-seats.md)

@@ -30,6 +30,12 @@ export function appStore(file) {
     saveTeam(team) { data.teams = data.teams.filter(t => t.id !== team.id).concat({ ...team, members: [...team.members] }); save() },
     // Export jobs for lesson 13: one ID per export, reused if the same export is retried.
     job: id => data.jobs[id],
-    setJob(id, value) { data.jobs[id] = value; save() }
+    setJob(id, value) {
+      data.jobs[id] = value
+      const ids = Object.keys(data.jobs)
+      for (const old of ids.slice(0, Math.max(0, ids.length - 500))) delete data.jobs[old]
+      save()
+    },
+    jobsWhere: test => Object.entries(data.jobs).filter(([, job]) => test(job))
   }
 }

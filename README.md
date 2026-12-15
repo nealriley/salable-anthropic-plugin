@@ -84,6 +84,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-39` | [Build a Codespaces environment](docs/lessons/39-codespaces.md) | Check Node and the non-root user |
 | `lesson-40` | [Install Claude Code during the build](docs/lessons/40-installer.md) | Verify the executable before sign-in |
 | `lesson-41` | [Separate Claude login from Salable access](docs/lessons/41-login.md) | Try the hidden prompt |
+| `lesson-42` | [Install the local marketplace once](docs/lessons/42-onboarding.md) | Reopen the workspace without duplicating the plugin |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

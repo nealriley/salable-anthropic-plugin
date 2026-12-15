@@ -10,6 +10,7 @@ unset SALABLE_TEST_API_KEY
 [ -t 0 ] || { echo 'Open a terminal and run sh scripts/setup.sh'; exit 1; }
 echo 'Welcome to Salable for Claude Code'
 claude --version
+sh scripts/install-workspace.sh
 if ! claude auth status >/dev/null 2>&1; then
   echo 'Follow the Claude login link in your browser. Complete any code prompt here.'
   claude auth login
@@ -32,3 +33,11 @@ case "$secret" in
   *) echo 'Expected a Salable Test Mode key. Correct your Codespaces secret or unset SALABLE_TEST_API_KEY and retry.' >&2; exit 1 ;;
 esac
 unset secret
+if [ -n "${SALABLE_API_KEY:-}" ]; then
+  echo 'Checking the packaged MCP connection in a disposable profile...'
+  node scripts/discover.mjs || { echo 'Check your key and network. Retry with sh scripts/setup.sh'; exit 1; }
+  echo 'Use /mcp to confirm plugin:salable:salable and /salable:catalogue for a read-only review.'
+fi
+echo 'Try /salable:pricing to design a £10 monthly CSV export plan.'
+touch "$CLAUDE_CONFIG_DIR/started"
+exec claude

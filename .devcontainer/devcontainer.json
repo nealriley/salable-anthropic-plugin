@@ -8,5 +8,7 @@
     "SALABLE_TEST_API_KEY": {
       "description": "Optional Salable Test Mode key for the hosted catalogue. Leave blank for pricing guidance. Never use a production key."
     }
-  }
+  },
+  "postCreateCommand": "sh scripts/install-workspace.sh",
+  "waitFor": "postCreateCommand"
 }

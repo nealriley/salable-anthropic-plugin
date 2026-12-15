@@ -9,7 +9,7 @@ export HOME="$tmp/home" CLAUDE_CONFIG_DIR="$tmp/home/.claude"
 export DISABLE_AUTOUPDATER=1 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 mkdir -p "$CLAUDE_CONFIG_DIR"
 i=1
-while [ "$i" -le "${1:-39}" ]; do
+while [ "$i" -le "${1:-40}" ]; do
   tag=$(printf 'lesson-%02d' "$i")
   revision=$(git rev-parse "$tag^{commit}")
   if [ "$i" -gt 1 ]; then

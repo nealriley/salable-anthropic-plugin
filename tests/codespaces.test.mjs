@@ -218,10 +218,10 @@ test('setup starts Claude in tmux, reattaches and offers to continue the last co
   assert.doesNotMatch(r.output,/Continue your last conversation/)
   saveConversation()
   const inside = {TMUX:'/tmp/fake,1,0'}
-  // Inside tmux the practice pane opens beside Claude, with no key on any command line.
+  // Inside tmux the Salable terminal opens beside Claude, with no key on any command line.
   r = run(inside,'\n\n')
-  assert.match(r.calls[0],/^tmux -L salable split-window -h -d .*sh scripts\/practice\.sh shell /)
+  assert.match(r.calls[0],/^tmux -L salable split-window -h -d .*sh scripts\/terminal\.sh shell /)
   assert.deepEqual(r.calls.slice(1),['claude --continue'])
-  assert.deepEqual(run({...inside, SALABLE_NO_PRACTICE:'1'},'\nn\n').calls,['claude '])
-  assert.deepEqual(run({...inside, SALABLE_NO_PRACTICE:'1'},'\nl\n').calls,['claude --resume'])
+  assert.deepEqual(run({...inside, SALABLE_NO_TERMINAL:'1'},'\nn\n').calls,['claude '])
+  assert.deepEqual(run({...inside, SALABLE_NO_TERMINAL:'1'},'\nl\n').calls,['claude --resume'])
 })

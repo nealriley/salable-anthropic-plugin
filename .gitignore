@@ -10,5 +10,3 @@ evals/results/
 *.log
 .DS_Store
 
-# Reports app accounts
-examples/reports-app/.data/

@@ -68,7 +68,7 @@ case ${1:-} in
     esac
     case ${SALABLE_API_KEY:-} in
       sk_test_*) ;;
-      '') echo 'No key in this terminal. Start through sh scripts/setup.sh, or use design-only lessons.' >&2; exit 1 ;;
+      '') echo 'No key in this terminal. Start through sh scripts/setup.sh.' >&2; exit 1 ;;
       *) echo 'Only a Salable Test Mode key (sk_test_) is accepted here.' >&2; exit 1 ;;
     esac
     # The header travels on stdin so the key never appears in the process list or shell history.

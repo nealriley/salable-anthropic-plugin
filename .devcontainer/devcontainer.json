@@ -12,20 +12,6 @@
       "description": "Optional Salable Test Mode key (sk_test_) for the hosted catalogue. Setup tries it first and prompts only if it is refused. Leave blank for pricing guidance. Never use a production key."
     }
   },
-  "forwardPorts": [
-    4318,
-    4319
-  ],
-  "portsAttributes": {
-    "4318": {
-      "label": "Reports app (keep private)",
-      "onAutoForward": "notify"
-    },
-    "4319": {
-      "label": "Webhook receiver (lesson 10)",
-      "onAutoForward": "silent"
-    }
-  },
   "postCreateCommand": "sh scripts/install-workspace.sh",
   "waitFor": "postCreateCommand"
 }

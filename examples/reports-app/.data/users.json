@@ -1,0 +1,10 @@
+[
+  {
+    "id": "user_qHyWUI_H5L05",
+    "name": "Alex",
+    "email": "alex@example.test",
+    "salt": "7180e8d16ea793072108297d03530274",
+    "hash": "d28b3660b037dd9b406e36197fd51cd162d04f736813a6d28b348bf8c172c815b97f84ad978263b56318858ac7c9f47a8689cc5342a8fcf8c6f7b7d41f94c7e1",
+    "created": "2026-12-15T11:04:23.604Z"
+  }
+]

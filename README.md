@@ -19,6 +19,10 @@ What should Claude ask before it starts writing code? We'll build a plugin aroun
 
 [First-run checks and troubleshooting](docs/lessons/43-first-run.md) · Stop the Codespace after use to avoid unnecessary compute charges.
 
+## Learn Salable hands-on
+
+**New: [Use Salable](docs/labs/README.md)** walks through adding Salable to a Reports app you can sign in to, using the plugin and `curl` against the REST API. It is being built on this branch, and lessons appear in the index as they are finished.
+
 ## Choose a task
 
 | Skill | Try asking |

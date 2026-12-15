@@ -1,0 +1,19 @@
+# Lesson 43 — Verify the first run
+
+[Build index](../../README.md) · `lesson-43`
+
+Open the Codespaces link in the [README](../../README.md) on a trusted revision. Use a fresh workspace. GitHub secrets are available to workspace processes. To avoid storing a key, skip the secret and type it at the hidden terminal prompt. Rebuilds may require a fresh Claude login.
+
+## Check the user journey
+
+Run `sh scripts/setup.sh` if the first-run terminal did not open. Follow the login URL and complete Claude’s own prompts. If you cancel, rerun the command. Press Enter at the key prompt for design only. A missing connection is expected in that mode. Try `/salable:pricing` and look for a question about who can download the CSV.
+
+For connected use, exit Claude and rerun the launcher with a Test Mode key. The discovery check lists the packaged tools without making a catalogue call. In the signed-in session check the eight Skills in the slash menu and one Salable connection in `/mcp`. Stop on duplicates. Request a read-only product list with `/salable:catalogue`. Decline once, then repeat and permit only the list call. Compare the result with your test dashboard. Never grant blanket permission.
+
+## Diagnose problems
+
+If sign-in fails, reopen the browser link from the same terminal. If a saved test key is wrong, update the Codespaces secret and restart or run `unset SALABLE_TEST_API_KEY` before setup for a one-session override. Run `sh scripts/check.sh` to test packaging, repeat installs and conflict detection without a service account. The launcher uses a dedicated profile. A bare `claude` command can open a different one.
+
+## Evidence
+
+The local checks verified repeat installation and refusal of a conflicting server. Record the actual Codespaces login and authenticated read separately before claiming that journey works. The earlier [purchase record](../test-purchase.md) covers a separate local environment.

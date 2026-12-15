@@ -8,6 +8,17 @@ What should Claude ask before it starts writing code? We'll build a plugin aroun
 
 **Learning to build plugins?** Start at [Lesson 01](docs/lessons/01-the-problem.md) and follow the tagged commits. **Integrating Salable?** Choose one task below. We [verified one Stripe test purchase](docs/test-purchase.md) after recovering the original cart. Only the buyer could download the CSV. This package is for local testing in Claude Code.
 
+## Try it in your browser
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/nealriley/salable-anthropic-plugin)
+
+1. Review the repository before sharing a secret. On the creation page, optionally supply **SALABLE_TEST_API_KEY** from [Salable Test Mode](https://salable.app/docs/testing-and-development). Skip it to use the hidden terminal prompt or explore pricing without Salable access.
+2. Create the Codespace. The build installs Claude Code and prepares the local plugin. Allow the onboarding task if prompted. If no terminal opens, or when returning later, run `sh scripts/setup.sh` from the repository root.
+3. Follow the Claude sign-in link in your browser. You need your own Claude Code access. Enter any requested login code in the terminal. Never paste an API key into chat.
+4. Try `/salable:pricing` and ask how to charge £10 monthly for personal CSV downloads. With a test key, check `/mcp` and ask `/salable:catalogue` to list test products without changes. Review each permission. Then try `/salable:checkout` to explain checkout in the reports example.
+
+[First-run checks and troubleshooting](docs/lessons/43-first-run.md) · Stop the Codespace after use to avoid unnecessary compute charges.
+
 ## Choose a task
 
 | Skill | Try asking |
@@ -85,6 +96,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-40` | [Install Claude Code during the build](docs/lessons/40-installer.md) | Verify the executable before sign-in |
 | `lesson-41` | [Separate Claude login from Salable access](docs/lessons/41-login.md) | Try the hidden prompt |
 | `lesson-42` | [Install the local marketplace once](docs/lessons/42-onboarding.md) | Reopen the workspace without duplicating the plugin |
+| `lesson-43` | [Verify the first run](docs/lessons/43-first-run.md) | Distinguish discovery from a successful read |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

@@ -1,5 +1,12 @@
 {
   "name": "Salable for Claude Code",
-  "build": { "dockerfile": "Dockerfile" },
-  "remoteUser": "node"
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "node",
+  "secrets": {
+    "SALABLE_TEST_API_KEY": {
+      "description": "Optional Salable Test Mode key for the hosted catalogue. Leave blank for pricing guidance. Never use a production key."
+    }
+  }
 }

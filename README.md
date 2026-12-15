@@ -83,6 +83,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-38` | [Return to the support ticket](docs/lessons/38-retrospective.md) | Reproduce the build and audit the evidence |
 | `lesson-39` | [Build a Codespaces environment](docs/lessons/39-codespaces.md) | Check Node and the non-root user |
 | `lesson-40` | [Install Claude Code during the build](docs/lessons/40-installer.md) | Verify the executable before sign-in |
+| `lesson-41` | [Separate Claude login from Salable access](docs/lessons/41-login.md) | Try the hidden prompt |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

@@ -1,6 +1,6 @@
 # Plan: a hands-on Salable track
 
-Status: being built on branch `rebuild-lesson-catalogue`. The 43 tagged lessons stay untouched. Lessons 02–08 and 33–43 become the "Build the plugin" track. Lessons 09–16 stay as an optional pricing deep dive.
+**Status:** all 19 lessons built and rehearsed on branch `rebuild-lesson-catalogue`; ready for the walkthrough. See docs/labs/rehearsal.md.
 
 ## The outcome
 

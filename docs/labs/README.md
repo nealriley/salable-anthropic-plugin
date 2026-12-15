@@ -39,3 +39,5 @@ Run `sh scripts/lesson.sh NN` in the practice pane to start a lesson and check y
 | **Compare** | | |
 | 18 | [Salable's own examples](18-salable-examples.md) | Spot what a quick start leaves out |
 | 19 | [With and without the plugin](19-with-and-without.md) | See what the plugin adds to Claude |
+
+What has been proved live, and what is still open, is in the [rehearsal record](rehearsal.md).

@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Codespaces and CI install the latest Claude Code release at build time instead of pinning 2.1.339. Background updates stay off inside a running workspace.
-- Setup tries a supplied `SALABLE_TEST_API_KEY`, then `SALABLE_API_KEY`, before prompting. A key is used only when it has the Test Mode prefix and the packaged connection accepts it. Discovery now exits with 2 when the server refuses the connection.
+- Setup tries a supplied `SALABLE_TEST_API_KEY` before prompting and asks before trying a general `SALABLE_API_KEY`. A key is used only when it has the Test Mode prefix and the packaged connection accepts it, or the user accepts it after discovery cannot finish. Discovery now exits with 2 when the server refuses the connection. CI checks that refusal against the latest Claude Code.
 
 ## 0.2.0-rc.1 · 14 December 2026
 

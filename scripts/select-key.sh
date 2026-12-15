@@ -1,8 +1,8 @@
 #!/bin/sh
 # Choose the Salable Test Mode key for this session without echoing it.
-# Tries SALABLE_TEST_API_KEY, then SALABLE_API_KEY, then a hidden prompt when a terminal is attached.
-# Prints only the working key on stdout, or nothing for design only. Messages go to stderr.
-# A key without the sk_test_ prefix is never sent anywhere.
+# Tries SALABLE_TEST_API_KEY, then SALABLE_API_KEY after confirmation, then a hidden prompt.
+# Prints only the chosen key on stdout, or nothing for design only. Messages go to stderr.
+# A key without the sk_test_ prefix is never sent anywhere. Without a terminal nothing is confirmed.
 set -eu
 set +x
 cd "$(dirname "$0")/.."
@@ -11,8 +11,16 @@ supplied=${SALABLE_API_KEY:-}
 unset SALABLE_TEST_API_KEY SALABLE_API_KEY SALABLE_PROD_API_KEY
 say() { echo "$*" >&2; }
 
-# try LABEL KEY: succeed only when the packaged MCP connection accepts the key.
-try() {
+# confirm QUESTION DEFAULT: ask on the terminal. Without one, the answer is no.
+confirm() {
+  [ -t 0 ] || return 1
+  printf '%s ' "$1" >&2
+  IFS= read -r answer || answer=
+  case ${answer:-$2} in [Yy]*) return 0 ;; *) return 1 ;; esac
+}
+
+# check LABEL KEY: 0 connected, 1 not used, 3 discovery could not finish.
+check() {
   case "$2" in
     sk_test_?*) ;;
     *) say "$1 is not a Salable Test Mode key (sk_test_). It was not used."; return 1 ;;
@@ -22,17 +30,31 @@ try() {
   SALABLE_API_KEY=$2 node scripts/discover.mjs >&2 || status=$?
   case $status in
     0) say "$1 connected."; return 0 ;;
-    2) say "Salable did not accept $1." ;;
-    *) say "Could not check $1 because discovery did not finish. The key was not used." ;;
+    2) say "Salable did not accept $1."; return 1 ;;
   esac
-  return 1
+  say "Could not check $1 because discovery did not finish. A Claude Code update may have changed the check."
+  return 3
 }
 
-if [ -n "$supplied_test" ] && try SALABLE_TEST_API_KEY "$supplied_test"; then
+# accept LABEL KEY: use a key that connects, or one the user accepts unchecked.
+accept() {
+  result=0
+  check "$1" "$2" || result=$?
+  case $result in
+    0) return 0 ;;
+    3) confirm "Use $1 unchecked and confirm plugin:salable:salable in /mcp yourself? [y/N]" n ;;
+    *) return 1 ;;
+  esac
+}
+
+if [ -n "$supplied_test" ] && accept SALABLE_TEST_API_KEY "$supplied_test"; then
   printf '%s\n' "$supplied_test"
   exit 0
 fi
-if [ -n "$supplied" ] && [ "$supplied" != "$supplied_test" ] && try SALABLE_API_KEY "$supplied"; then
+# A general SALABLE_API_KEY may belong to another app's workspace, so ask first.
+if [ -n "$supplied" ] && [ "$supplied" != "$supplied_test" ] &&
+  confirm 'SALABLE_API_KEY is set. It may belong to another workspace. Try it for this session? [Y/n]' y &&
+  accept SALABLE_API_KEY "$supplied"; then
   printf '%s\n' "$supplied"
   exit 0
 fi
@@ -59,7 +81,7 @@ while :; do
   trap - EXIT INT HUP TERM
   say ''
   [ -n "$secret" ] || exit 0
-  if try 'The key you entered' "$secret"; then
+  if accept 'The key you entered' "$secret"; then
     printf '%s\n' "$secret"
     exit 0
   fi

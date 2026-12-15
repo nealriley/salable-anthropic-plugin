@@ -16,3 +16,6 @@ jobs:
       - run: npm install --global @anthropic-ai/claude-code@latest
       - run: claude --version
       - run: sh scripts/check.sh
+      - name: Check discovery still understands the installed Claude Code
+        # A dummy key must be refused (exit 2). Exit 1 means the control protocol changed.
+        run: code=0; SALABLE_API_KEY=sk_test_ci_dummy node scripts/discover.mjs || code=$?; test "$code" -eq 2

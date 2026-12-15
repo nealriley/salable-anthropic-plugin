@@ -68,41 +68,78 @@ test('each Codespaces build and CI run take the latest Claude Code release', () 
   assert.match(readFileSync('.github/workflows/checks.yml','utf8'), /claude-code@latest/)
 })
 
-test('setup tries supplied keys first and never sends a non-test key', t => {
+// Stands in for discovery: accepts sk_test_good, cannot finish for sk_test_unchecked, refuses the rest.
+function fakeDiscovery(t) {
   const dir = mkdtempSync(join(tmpdir(),'salable-keys-'))
   t.after(() => rmSync(dir,{recursive:true,force:true}))
   const log = join(dir,'tried')
-  // Stands in for discovery: accepts only sk_test_good and reports others as refused.
   writeFileSync(join(dir,'node'), `#!/bin/sh
 printf '%s\\n' "$SALABLE_API_KEY" >> "${log}"
-echo connected
-[ "$SALABLE_API_KEY" = sk_test_good ] || exit 2
+echo discovery output
+[ "$SALABLE_API_KEY" = sk_test_good ] && exit 0
+[ "$SALABLE_API_KEY" = sk_test_unchecked ] && exit 1
+exit 2
 `, {mode:0o755})
-  const select = env => {
+  const tried = () => {
+    let lines = []
+    try { lines = readFileSync(log,'utf8').split('\n').filter(Boolean) } catch {}
     rmSync(log,{force:true})
-    const result = spawnSync('sh',['scripts/select-key.sh'],{
-      encoding:'utf8', input:'', env:{PATH:dir+':'+process.env.PATH, ...env}
-    })
-    let tried = ''
-    try { tried = readFileSync(log,'utf8') } catch {}
+    return lines
+  }
+  return { path: dir+':'+process.env.PATH, tried }
+}
+
+test('without a terminal setup uses only a working SALABLE_TEST_API_KEY', t => {
+  const fake = fakeDiscovery(t)
+  const select = env => {
+    const result = spawnSync('sh',['scripts/select-key.sh'],{encoding:'utf8', input:'', env:{PATH:fake.path, ...env}})
     assert.equal(result.status,0,result.stderr)
     for (const key of Object.values(env)) assert.ok(!result.stderr.includes(key),'a key reached the terminal')
-    return { key: result.stdout, tried: tried.split('\n').filter(Boolean), messages: result.stderr }
+    return { key: result.stdout, tried: fake.tried(), messages: result.stderr }
   }
   let run = select({SALABLE_TEST_API_KEY:'sk_test_good'})
   assert.equal(run.key,'sk_test_good\n')
   assert.deepEqual(run.tried,['sk_test_good'])
   run = select({SALABLE_TEST_API_KEY:'sk_test_stale', SALABLE_API_KEY:'sk_test_good'})
-  assert.equal(run.key,'sk_test_good\n')
-  assert.deepEqual(run.tried,['sk_test_stale','sk_test_good'])
-  assert.match(run.messages,/did not accept SALABLE_TEST_API_KEY/)
-  run = select({SALABLE_API_KEY:'sk_live_secret'})
   assert.equal(run.key,'')
-  assert.deepEqual(run.tried,[])
-  assert.match(run.messages,/SALABLE_API_KEY is not a Salable Test Mode key/)
-  run = select({SALABLE_TEST_API_KEY:'sk_test_good', SALABLE_API_KEY:'sk_test_good'})
-  assert.deepEqual(run.tried,['sk_test_good'])
+  assert.deepEqual(run.tried,['sk_test_stale'])
+  assert.match(run.messages,/did not accept SALABLE_TEST_API_KEY/)
+  run = select({SALABLE_TEST_API_KEY:'sk_live_secret'})
+  assert.deepEqual([run.key, run.tried],['',[]])
+  assert.match(run.messages,/SALABLE_TEST_API_KEY is not a Salable Test Mode key/)
+  run = select({SALABLE_TEST_API_KEY:'sk_test_unchecked'})
+  assert.deepEqual([run.key, run.tried],['',['sk_test_unchecked']])
+  assert.match(run.messages,/could not check/i)
   assert.deepEqual(select({}), {key:'', tried:[], messages:''})
+})
+
+test('on a terminal SALABLE_API_KEY and unchecked keys need confirmation', t => {
+  if (spawnSync('script',['--version']).error) return t.skip('script(1) is not installed')
+  const fake = fakeDiscovery(t)
+  const select = (env, answers) => {
+    const result = spawnSync('script',['-qec','echo "SELECTED:$(sh scripts/select-key.sh)"','/dev/null'],{
+      encoding:'utf8', input:answers, env:{PATH:fake.path, ...env}
+    })
+    assert.equal(result.status,0,result.stdout)
+    const output = result.stdout.replace(/\r/g,'')
+    for (const key of Object.values(env)) {
+      assert.ok(!output.replace('SELECTED:'+key,'').includes(key),'a key reached the terminal')
+    }
+    return { key: output.match(/SELECTED:(.*)/)[1], tried: fake.tried(), output }
+  }
+  let run = select({SALABLE_API_KEY:'sk_test_good'}, '\n')
+  assert.deepEqual([run.key, run.tried],['sk_test_good',['sk_test_good']])
+  run = select({SALABLE_API_KEY:'sk_test_good'}, 'n\n\n')
+  assert.deepEqual([run.key, run.tried],['',[]])
+  assert.match(run.output,/Test Mode key \(hidden/)
+  run = select({SALABLE_API_KEY:'sk_live_secret'}, 'y\n\n')
+  assert.deepEqual([run.key, run.tried],['',[]])
+  run = select({SALABLE_TEST_API_KEY:'sk_test_unchecked'}, 'y\n')
+  assert.deepEqual([run.key, run.tried],['sk_test_unchecked',['sk_test_unchecked']])
+  run = select({SALABLE_TEST_API_KEY:'sk_test_unchecked'}, '\n\n')
+  assert.equal(run.key,'')
+  run = select({}, 'sk_test_typo\nsk_test_good\n')
+  assert.deepEqual([run.key, run.tried],['sk_test_good',['sk_test_typo','sk_test_good']])
 })
 
 test('discovery distinguishes a refused key from an unfinished check', t => {

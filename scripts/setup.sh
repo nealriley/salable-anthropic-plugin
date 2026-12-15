@@ -17,6 +17,16 @@ if ! claude auth status >/dev/null 2>&1; then
   claude auth status >/dev/null
 fi
 if [ -z "$secret" ]; then
+  dashboard=https://salable.app/dashboard/api-keys
+  echo "Open $dashboard and sign in to the intended workspace."
+  echo 'Enable Test Mode, then copy the secret key (sk_test_). Paste it only at the hidden prompt.'
+  if [ "${CODESPACES:-}" = true ]; then
+    if [ -n "${BROWSER:-}" ] && command -v "$BROWSER" >/dev/null 2>&1; then
+      "$BROWSER" "$dashboard" </dev/null >/dev/null 2>&1 &
+    elif command -v xdg-open >/dev/null 2>&1; then
+      xdg-open "$dashboard" </dev/null >/dev/null 2>&1 &
+    fi
+  fi
   printf 'Salable Test Mode key (hidden, Enter for design only): '
   previous=$(stty -g)
   trap 'stty "$previous"' EXIT
@@ -38,6 +48,7 @@ if [ -n "${SALABLE_API_KEY:-}" ]; then
   node scripts/discover.mjs || { echo 'Discovery did not finish. See the preceding error. Retry with sh scripts/setup.sh'; exit 1; }
   echo 'Use /mcp to confirm plugin:salable:salable and /salable:catalogue for a read-only review.'
 fi
+echo 'For a guided lesson, ask Claude to teach you Salable using CLAUDE.md.'
 echo 'Try /salable:pricing to design a £10 monthly CSV export plan.'
 touch "$CLAUDE_CONFIG_DIR/started"
 exec claude

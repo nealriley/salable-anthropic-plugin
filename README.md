@@ -14,7 +14,7 @@ What should Claude ask before it starts writing code? We'll build a plugin aroun
 
 1. Review the repository before sharing a secret. On the creation page, optionally supply **SALABLE_TEST_API_KEY** from [Salable Test Mode](https://salable.app/docs/testing-and-development). Skip it to use the hidden terminal prompt or explore pricing without Salable access.
 2. Create the Codespace. The build installs Claude Code and prepares the local plugin. Allow the onboarding task if prompted. If no terminal opens, or when returning later, run `sh scripts/setup.sh` from the repository root.
-3. Follow the Claude sign-in link in your browser. You need your own Claude Code access. Enter any requested login code in the terminal. Never paste an API key into chat.
+3. Follow the Claude sign-in link in your browser. You need your own Claude Code access. Enter any requested login code in the terminal. If no key is configured, setup tries to open [Salable API Keys](https://salable.app/dashboard/api-keys). Select Test Mode and paste the secret key into the hidden terminal prompt, or press Enter for design only. Claude starts in that terminal. Keep keys and sign-in links out of chat.
 4. Try `/salable:pricing` and ask how to charge £10 monthly for personal CSV downloads. With a test key, check `/mcp` and ask `/salable:catalogue` to list test products without changes. Review each permission. Then try `/salable:checkout` to explain checkout in the reports example.
 
 [First-run checks and troubleshooting](docs/lessons/43-first-run.md) · Stop the Codespace after use to avoid unnecessary compute charges.

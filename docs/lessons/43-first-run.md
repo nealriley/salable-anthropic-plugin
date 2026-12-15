@@ -17,3 +17,11 @@ If sign-in fails, reopen the browser link from the same terminal. If a saved tes
 ## Evidence
 
 The local checks verified repeat installation and refusal of a conflicting server. Record the actual Codespaces login and authenticated read separately before claiming that journey works. The earlier [purchase record](../test-purchase.md) covers a separate local environment.
+
+## Continue in Claude Code
+
+Once the terminal opens Claude, try this prompt.
+
+> Read CLAUDE.md and guide me through this repository. Ask whether I want to learn Salable or improve the plugin. For learning, use the £10 CSV example and let me predict who gets access before explaining it. For development, inspect the current checkout, help me choose a small change and show me how to test it. Keep the catalogue read-only.
+
+The first Codespaces run reached Claude login and discovered eight Skills and 43 tools. Temporary profile removal then failed with ENOTEMPTY. The launcher on main now waits for Claude to close before removing the profile. If you opened an earlier checkout, save your work, run `git pull --ff-only` on main and run `sh scripts/setup.sh` again. No image rebuild is needed for this script fix.

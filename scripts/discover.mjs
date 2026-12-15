@@ -1,4 +1,5 @@
 // Local Claude Code inventory. This sends no user prompt and never calls a catalogue tool.
+// Exit 0: connected. Exit 2: the server refused the connection, usually a wrong key. Exit 1: discovery could not finish.
 import { spawn, execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -18,6 +19,7 @@ const env = {
 }
 let child
 let timer, closed
+let refused = false
 try {
   mkdirSync(cwd)
   mkdirSync(env.CLAUDE_CONFIG_DIR)
@@ -63,15 +65,20 @@ try {
         connected = true
         break
       }
-      if (server && server.status !== 'pending') throw Error('Server unavailable')
+      if (server && server.status !== 'pending') { refused = true; throw Error('Server unavailable') }
       await new Promise(resolve => setTimeout(resolve, 500))
       if (!child.stdin.destroyed) ask('mcp_status')
     }
   }
   assert.ok(connected, 'No connection observed')
 } catch {
-  console.error('Discovery failed. Check Claude Code version, isolation, network and Test Mode configuration privately.')
-  process.exitCode = 1
+  if (refused) {
+    console.error('The Salable server did not accept the connection. Check the Test Mode key and network privately.')
+    process.exitCode = 2
+  } else {
+    console.error('Discovery failed. Check Claude Code version, isolation, network and Test Mode configuration privately.')
+    process.exitCode = 1
+  }
 } finally {
   clearTimeout(timer)
   if (closed) {

@@ -12,7 +12,7 @@ For connected use, exit Claude and rerun the launcher with a Test Mode key. The 
 
 ## Diagnose problems
 
-If sign-in fails, reopen the browser link from the same terminal. If a saved test key is wrong, update the Codespaces secret and restart or run `unset SALABLE_TEST_API_KEY` before setup for a one-session override. Run `sh scripts/check.sh` to test packaging, repeat installs and conflict detection without a service account. The launcher uses a dedicated profile. A bare `claude` command can open a different one.
+If sign-in fails, reopen the browser link from the same terminal. If Salable refuses a saved key, setup names the variable and offers the hidden prompt for this session. Update the Codespaces secret for later sessions. Run `sh scripts/check.sh` to test packaging, repeat installs and conflict detection without a service account. The launcher uses a dedicated profile. A bare `claude` command can open a different one.
 
 ## Evidence
 

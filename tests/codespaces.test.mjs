@@ -67,3 +67,60 @@ test('each Codespaces build and CI run take the latest Claude Code release', () 
   assert.doesNotMatch(docker, /\d+\.\d+\.\d+/)
   assert.match(readFileSync('.github/workflows/checks.yml','utf8'), /claude-code@latest/)
 })
+
+test('setup tries supplied keys first and never sends a non-test key', t => {
+  const dir = mkdtempSync(join(tmpdir(),'salable-keys-'))
+  t.after(() => rmSync(dir,{recursive:true,force:true}))
+  const log = join(dir,'tried')
+  // Stands in for discovery: accepts only sk_test_good and reports others as refused.
+  writeFileSync(join(dir,'node'), `#!/bin/sh
+printf '%s\\n' "$SALABLE_API_KEY" >> "${log}"
+echo connected
+[ "$SALABLE_API_KEY" = sk_test_good ] || exit 2
+`, {mode:0o755})
+  const select = env => {
+    rmSync(log,{force:true})
+    const result = spawnSync('sh',['scripts/select-key.sh'],{
+      encoding:'utf8', input:'', env:{PATH:dir+':'+process.env.PATH, ...env}
+    })
+    let tried = ''
+    try { tried = readFileSync(log,'utf8') } catch {}
+    assert.equal(result.status,0,result.stderr)
+    for (const key of Object.values(env)) assert.ok(!result.stderr.includes(key),'a key reached the terminal')
+    return { key: result.stdout, tried: tried.split('\n').filter(Boolean), messages: result.stderr }
+  }
+  let run = select({SALABLE_TEST_API_KEY:'sk_test_good'})
+  assert.equal(run.key,'sk_test_good\n')
+  assert.deepEqual(run.tried,['sk_test_good'])
+  run = select({SALABLE_TEST_API_KEY:'sk_test_stale', SALABLE_API_KEY:'sk_test_good'})
+  assert.equal(run.key,'sk_test_good\n')
+  assert.deepEqual(run.tried,['sk_test_stale','sk_test_good'])
+  assert.match(run.messages,/did not accept SALABLE_TEST_API_KEY/)
+  run = select({SALABLE_API_KEY:'sk_live_secret'})
+  assert.equal(run.key,'')
+  assert.deepEqual(run.tried,[])
+  assert.match(run.messages,/SALABLE_API_KEY is not a Salable Test Mode key/)
+  run = select({SALABLE_TEST_API_KEY:'sk_test_good', SALABLE_API_KEY:'sk_test_good'})
+  assert.deepEqual(run.tried,['sk_test_good'])
+  assert.deepEqual(select({}), {key:'', tried:[], messages:''})
+})
+
+test('discovery distinguishes a refused key from an unfinished check', t => {
+  const dir = mkdtempSync(join(tmpdir(),'salable-refused-'))
+  t.after(() => rmSync(dir,{recursive:true,force:true}))
+  writeFileSync(join(dir,'claude'), `#!/usr/bin/env node
+if (process.argv[2] === 'plugin') console.log('[{"id":"salable@salable-lessons","enabled":true}]')
+if (process.argv[2] === '-p') require('node:readline').createInterface({input: process.stdin}).on('line', line => {
+  const request_id = JSON.parse(line).request_id
+  const response = request_id === 'initialize'
+    ? { commands: [{name:'salable:pricing'}] }
+    : { mcpServers: [{name:'plugin:salable:salable',status:'failed',tools:[]}] }
+  console.log(JSON.stringify({type:'control_response', response:{request_id, response}}))
+})
+`, {mode:0o755})
+  const result = spawnSync(process.execPath,['scripts/discover.mjs'],{
+    env:{PATH:dir+':'+process.env.PATH,SALABLE_API_KEY:'sk_test_fake'},timeout:10000
+  })
+  assert.equal(result.status,2)
+  assert.equal(spawnSync(process.execPath,['scripts/discover.mjs'],{env:{PATH:process.env.PATH}}).status,1)
+})

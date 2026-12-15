@@ -6,7 +6,7 @@
   "remoteUser": "node",
   "secrets": {
     "SALABLE_TEST_API_KEY": {
-      "description": "Optional Salable Test Mode key for the hosted catalogue. Leave blank for pricing guidance. Never use a production key."
+      "description": "Optional Salable Test Mode key (sk_test_) for the hosted catalogue. Setup tries it first and prompts only if it is refused. Leave blank for pricing guidance. Never use a production key."
     }
   },
   "postCreateCommand": "sh scripts/install-workspace.sh",

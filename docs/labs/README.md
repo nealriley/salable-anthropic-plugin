@@ -34,8 +34,8 @@ Run `sh scripts/lesson.sh NN` in the practice pane to start a lesson and check y
 | 14 | [Credits: paid in advance](14-credits.md) | Spend prepaid AI-summary credits safely |
 | 15 | [Change plan](15-change-plan.md) | Upgrade from Pro to Team and check what changes |
 | **Operate** | | |
-| 16 | Diagnose a missing export | Find the first record that disagrees |
-| 17 | Before you go live | Know what changes in Live Mode |
+| 16 | [Diagnose a missing export](16-diagnose.md) | Find the first record that disagrees |
+| 17 | [Before you go live](17-before-live.md) | Know what changes in Live Mode |
 | **Compare** | | |
-| 18 | Salable's own examples | Spot what a quick start leaves out |
-| 19 | With and without the plugin | See what the plugin adds to Claude |
+| 18 | [Salable's own examples](18-salable-examples.md) | Spot what a quick start leaves out |
+| 19 | [With and without the plugin](19-with-and-without.md) | See what the plugin adds to Claude |

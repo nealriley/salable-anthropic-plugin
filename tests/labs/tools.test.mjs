@@ -128,6 +128,40 @@ test('apply switches on a lesson\'s feature once, and the webhook secret prompt 
   assert.equal(existsSync(join(s.config, 'lessons', 'webhook-secret')), false)
 })
 
+test('lesson 19 opens two Claude windows, one without MCP servers or Skills, in copies of the app', () => {
+  const s = sandbox()
+  writeFileSync(join(s.bin, 'tmux'), `#!/bin/sh\necho "$*" >> '${s.log}'\n`, { mode: 0o755 })
+  const env = { PATH: `${s.bin}:${process.env.PATH}`, CLAUDE_CONFIG_DIR: s.config, TMUX: 'x' }
+  const open = sh('scripts/labs/compare.sh', ['open'], env)
+  assert.equal(open.status, 0, open.stderr)
+  const calls = readFileSync(s.log, 'utf8')
+  assert.match(calls, /-L salable new-window -d -n with -c \S+\/compare\/with claude\n/)
+  assert.match(calls, /-L salable new-window -d -n without -c \S+\/compare\/without claude --strict-mcp-config --disable-slash-commands/)
+  assert.ok(existsSync(join(s.config, 'lessons', 'compare', 'without', 'billing.mjs')))
+  assert.equal(sh('scripts/labs/compare.sh', ['open'], { ...env, TMUX: '' }).status, 1, 'only inside the Salable tmux session')
+})
+
+test('lesson 18 fetches only the flat-rate example, into the cache, and runs nothing', () => {
+  const s = sandbox()
+  const commit = '31337d150ee9fab0d7bd42fbd60b0363c3b64183'
+  const src = join(s.dir, 'src', `examples-${commit}`)
+  mkdirSync(join(src, 'flat-rate-quick-start-demo'), { recursive: true })
+  mkdirSync(join(src, 'usage-quick-start-demo'), { recursive: true })
+  writeFileSync(join(src, 'flat-rate-quick-start-demo', 'product.yaml'), 'product:\n  name: Music Streaming\n')
+  writeFileSync(join(src, 'flat-rate-quick-start-demo', 'package.json'), '{"scripts":{"postinstall":"exit 1"}}')
+  const tarball = join(s.dir, 'examples.tgz')
+  assert.equal(spawnSync('tar', ['-czf', tarball, '-C', join(s.dir, 'src'), `examples-${commit}`]).status, 0)
+  const env = { XDG_CACHE_HOME: join(s.dir, 'cache'), SALABLE_EXAMPLES_TARBALL: 'file://' + tarball }
+  const first = sh('scripts/labs/fetch-example.sh', [], env)
+  assert.equal(first.status, 0, first.stderr)
+  const dir = first.stdout.trim()
+  assert.equal(dir, join(s.dir, 'cache', 'salable', 'examples-31337d150ee9', 'flat-rate-quick-start-demo'))
+  assert.ok(existsSync(join(dir, 'product.yaml')))
+  assert.equal(existsSync(join(s.dir, 'cache', 'salable', 'examples-31337d150ee9', 'usage-quick-start-demo')), false)
+  assert.equal(existsSync(join(dir, 'node_modules')), false)
+  assert.equal(sh('scripts/labs/fetch-example.sh', [], { ...env, SALABLE_EXAMPLES_TARBALL: 'file:///missing' }).stdout.trim(), dir, 'a second run reuses the cache')
+})
+
 test('lesson state keeps IDs privately and refuses secrets', () => {
   const s = sandbox()
   const env = { CLAUDE_CONFIG_DIR: s.config }

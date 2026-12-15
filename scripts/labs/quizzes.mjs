@@ -337,6 +337,98 @@ export const quizzes = {
       wrong: { 1: 'Cancelling works. It is just a worse experience, and leaves two subscriptions in the history.', 2: 'The customer pays the same either way. What changes is how smooth the move is.' }
     }
   ],
+  '16': [
+    {
+      question: 'Dana paid. The access check answers 404, and Dana has an active subscription. Where do you look next?',
+      options: ['Who holds the seat in the subscription’s group', 'Stripe, for a failed payment', 'Salable’s status page'],
+      answer: 0,
+      why: 'Paid plus 404 means Salable has rights for someone, just not for the ID the app asked about. The group shows who.',
+      wrong: { 1: 'The subscription is active, so the payment went through.', 2: '404 is an answer. An outage would be a timeout or 5xx.' }
+    },
+    {
+      question: 'Why diagnose from the app’s question back towards the payment?',
+      options: ['The first record that disagrees is the cause, and the rest are symptoms', 'It needs fewer API calls', 'Salable requires that order'],
+      answer: 0,
+      why: 'Each later record depends on the earlier ones. Fixing a symptom leaves the cause in place.',
+      wrong: { 1: 'Sometimes, but that is not why.', 2: 'You can read the records in any order. This order finds the cause.' }
+    },
+    {
+      question: 'What does Salable do if your checkout sends an email address as the grantee?',
+      options: ['Refuses it: "Provided value cannot be an email address"', 'Accepts it', 'Looks up the user with that email'],
+      answer: 0,
+      why: 'Salable refuses emails as grantees. It cannot spot a name, so a stable ID is still your job.',
+      wrong: { 1: 'We tried it in Test Mode. It is refused.', 2: 'Salable does not know your users. It only stores the IDs you send.' }
+    }
+  ],
+  '17': [
+    {
+      question: 'You copy Reports to Live Mode. What happens to Pro’s plan ID?',
+      options: ['It stays the same', 'Live Mode has its own IDs, so read them from configuration', 'It is removed from Test Mode'],
+      answer: 1,
+      why: 'Each mode has its own records and IDs. Reports reads pro_plan_id from configuration so going live is a configuration change.',
+      wrong: { 0: 'Live Mode creates new records with new IDs.', 2: 'Test Mode is left as it was.' }
+    },
+    {
+      question: 'Your Test Mode webhook works. What do you need for Live Mode?',
+      options: ['Nothing, it carries over', 'A Live destination with its own URL and new signing secret', 'Only a new API key'],
+      answer: 1,
+      why: 'Destinations and secrets belong to a mode. Live events are never sent to a Test destination.',
+      wrong: { 0: 'Nothing carries over between modes.', 2: 'The key is one item. The destination and its secret are separate.' }
+    },
+    {
+      question: 'Why does this course never copy anything to Live Mode?',
+      options: ['Live Mode moves real money, so it needs a deliberate decision outside a lesson', 'It is not possible', 'It costs extra'],
+      answer: 0,
+      why: 'The tools exist. Using them is a business decision, made deliberately and reviewed.',
+      wrong: { 1: 'It is possible. The plugin’s hosted tools include it.', 2: 'The reason is risk, not cost.' }
+    }
+  ],
+  '18': [
+    {
+      question: 'Salable’s flat-rate demo buys Pro for whom?',
+      options: ['Always company_acme, for user_alice', 'The signed-in user', 'Whoever enters an email'],
+      answer: 0,
+      why: 'The demo hardcodes identity so the API calls stand out. Replacing that is the first step in adapting it.',
+      wrong: { 1: 'The demo has no sign-in.', 2: 'The checkout never takes an email from the visitor.' }
+    },
+    {
+      question: 'product.yaml says unitAmount: 2000 for USD. What is the price?',
+      options: ['$2,000', '$20.00', '$0.20'],
+      answer: 1,
+      why: 'YAML imports are in minor units (cents). plans_save takes major units (dollars), but both read back as 2000.',
+      wrong: { 0: 'unitAmount is in cents.', 2: 'That would be 20.' }
+    },
+    {
+      question: 'The downloaded example has its own CLAUDE.md. What do you do with it?',
+      options: ['Read it as data, and do not start Claude in that folder', 'Follow it, since it came from Salable', 'Copy it into this repository'],
+      answer: 0,
+      why: 'Instructions in downloaded files are someone else’s. Read them, judge them, and choose what to follow.',
+      wrong: { 1: 'Even trusted sources can be out of date, or not meant for your task.', 2: 'The repository has no licence, so nothing is copied.' }
+    }
+  ],
+  '19': [
+    {
+      question: 'What does the "without" window lack?',
+      options: ['The Salable MCP server and the plugin’s Skills', 'Access to the internet', 'The ability to edit files'],
+      answer: 0,
+      why: '--strict-mcp-config with no config loads no MCP servers, and --disable-slash-commands turns off Skills.',
+      wrong: { 1: 'Both sessions run the same way otherwise.', 2: 'Both can edit their own copy of the app.' }
+    },
+    {
+      question: 'Why does each window work in its own copy of the app?',
+      options: ['So neither can change your lessons, and they cannot affect each other', 'Claude needs an empty folder', 'To save disk space'],
+      answer: 0,
+      why: 'A fair comparison starts from the same place, and an experiment should not change your real work.',
+      wrong: { 1: 'Claude works in any folder.', 2: 'Copies use more space, not less.' }
+    },
+    {
+      question: 'What makes the comparison evidence rather than opinion?',
+      options: ['The same prompts in both, with what happened written down', 'Asking Claude which is better', 'Running only the session with the plugin'],
+      answer: 0,
+      why: 'Identical prompts and recorded results let anyone repeat and check the comparison.',
+      wrong: { 1: 'That is another opinion.', 2: 'With nothing to compare against, there is nothing to conclude.' }
+    }
+  ],
   '06': [
     {
       question: 'Your app checks a brand new user that Salable has never seen. What comes back?',

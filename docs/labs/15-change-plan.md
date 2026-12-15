@@ -79,4 +79,4 @@ It confirms that someone moved to Team on the same subscription, kept the export
 - Choose proration deliberately for paid subscriptions.
 - Owners are hard to change later. Make them workspaces if teams are likely.
 
-**Next:** Lesson 16 — When something goes wrong, coming in the next update.
+**Next:** [Lesson 16 — Diagnose a missing export](16-diagnose.md)

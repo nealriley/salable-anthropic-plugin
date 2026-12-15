@@ -19,3 +19,21 @@ jobs:
       - name: Check discovery still understands the installed Claude Code
         # A dummy key must be refused (exit 2). Exit 1 means the control protocol changed.
         run: code=0; SALABLE_API_KEY=sk_test_ci_dummy node scripts/discover.mjs || code=$?; test "$code" -eq 2
+  codespace:
+    # Builds the dev container with its features and post-create step, as a new Codespace would.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npx --yes @devcontainers/cli@0 up --workspace-folder .
+      - name: Check the user, tools and a repeat install
+        run: >-
+          npx --yes @devcontainers/cli@0 exec --workspace-folder .
+          sh -c 'set -e; test "$(whoami)" = node; node --version; claude --version; gh --version; jq --version;
+          test "$(sh scripts/install-workspace.sh)" = "Local Salable plugin ready.";
+          code=0; SALABLE_API_KEY=sk_test_ci_dummy node scripts/discover.mjs || code=$?; test "$code" -eq 2'

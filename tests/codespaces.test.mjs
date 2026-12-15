@@ -10,6 +10,7 @@ test('Codespaces separates image installation, workspace setup and interactive l
   assert.deepEqual(Object.keys(config.secrets), ['SALABLE_TEST_API_KEY'])
   assert.equal(config.postCreateCommand, 'sh scripts/install-workspace.sh')
   assert.equal(config.waitFor, 'postCreateCommand')
+  assert.deepEqual(Object.keys(config.features), ['ghcr.io/devcontainers/features/github-cli:1'])
   assert.doesNotMatch(readFileSync('.devcontainer/Dockerfile','utf8'), /API_KEY|auth login/)
   const task = JSON.parse(readFileSync('.vscode/tasks.json')).tasks[0]
   assert.equal(task.runOptions.runOn, 'folderOpen')

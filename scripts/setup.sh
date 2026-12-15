@@ -56,4 +56,7 @@ if [ $# -eq 0 ]; then
   echo 'Try /salable:pricing to design a £10 monthly CSV export plan.'
 fi
 mkdir -p "$CLAUDE_CONFIG_DIR" && touch "$CLAUDE_CONFIG_DIR/started"
+# Inside tmux, open the practice terminal beside Claude. SALABLE_NO_PRACTICE=1 skips it.
+if [ -n "${TMUX:-}" ] && [ "${SALABLE_NO_PRACTICE:-}" != 1 ]; then sh scripts/practice.sh open || true; fi
+sh scripts/port.sh warn || true
 exec claude "$@"

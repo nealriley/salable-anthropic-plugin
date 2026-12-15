@@ -5,10 +5,11 @@
 #   sh scripts/api.sh show METHOD PATH     print one operation from the spec
 #   sh scripts/api.sh schema NAME          print one component schema
 #   sh scripts/api.sh get PATH             GET with the Test Mode key; body on stdout, status on stderr
+#                                          SALABLE_SHOW_HEADERS=1 also prints the rate-limit headers
 # Only GET is offered. Catalogue writes go through the plugin with an approved proposal.
 set -eu
 spec=${SALABLE_OPENAPI:-${XDG_CACHE_HOME:-$HOME/.cache}/salable/openapi.yaml}
-usage() { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 need_spec() { [ -s "$spec" ] || { echo "No spec at $spec. Run: sh scripts/api.sh spec" >&2; exit 1; }; }
 # Prints the lines of one operation under paths:, from its method line to the next method or path.
 block() {
@@ -72,12 +73,14 @@ case ${1:-} in
     esac
     # The header travels on stdin so the key never appears in the process list or shell history.
     body=$(mktemp)
-    trap 'rm -f "$body"' EXIT
+    headers=$(mktemp)
+    trap 'rm -f "$body" "$headers"' EXIT
     status=$(printf 'Authorization: Bearer %s\n' "$SALABLE_API_KEY" |
       curl -sS --max-time 20 --proto =https -H @- -H 'Accept: application/json' \
-        -o "$body" -w '%{http_code}' "https://salable.app$2")
+        -D "$headers" -o "$body" -w '%{http_code}' "https://salable.app$2")
     cat "$body"; echo
     echo "HTTP $status" >&2
+    if [ "${SALABLE_SHOW_HEADERS:-}" = 1 ]; then grep -iE '^(x-ratelimit-[a-z]+|content-type):' "$headers" | tr -d '\r' >&2; fi
     case $status in 2??) ;; *) exit 1 ;; esac ;;
   *) usage ;;
 esac

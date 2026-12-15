@@ -2,10 +2,10 @@
 # Start, check and track the Use Salable lessons in docs/labs.
 #   sh scripts/lesson.sh list               lessons, and which ones you have finished
 #   sh scripts/lesson.sh NN                 start lesson NN: what it needs and what is missing
-#   sh scripts/lesson.sh NN check [--live]  run its checks; --live also reads your Test Mode workspace
+#   sh scripts/lesson.sh NN check [--live]  run its checks and quiz; --live also checks your app and Test Mode workspace
 #   sh scripts/lesson.sh NN done            mark lesson NN finished
 # A lesson declares what it needs on its first line, for example:
-#   <!-- lesson needs=key,app check=tests/labs/l04.test.mjs live=scripts/labs/l04.live.mjs -->
+#   <!-- lesson needs=key,app check=tests/labs/l04.test.mjs live=scripts/labs/l04.live.mjs quiz=yes -->
 set -eu
 cd "$(dirname "$0")/.."
 lessons=${LESSONS_DIR:-docs/labs}
@@ -65,6 +65,7 @@ case ${1:-} in
         [ $missing = 0 ] && echo "When you have worked through it: sh scripts/lesson.sh $n check" ;;
       check)
         ok=true
+        pending=false
         check=$(meta "$f" check)
         live=$(meta "$f" live)
         if [ -n "$check" ]; then
@@ -72,14 +73,25 @@ case ${1:-} in
           if node --test --test-reporter=dot "$check" >/dev/null 2>&1; then echo '  ✓ passed'; else echo "  ✗ failed. See why with: node --test $check"; ok=false; fi
         fi
         if [ "${3:-}" = --live ] && [ -n "$live" ]; then
-          echo "Live check against your Test Mode workspace: $live"
+          echo "Live check: $live"
           if node "$live"; then echo '  ✓ passed'; else echo '  ✗ failed (details above)'; ok=false; fi
         elif [ -n "$live" ]; then
-          echo "Add --live to check your Test Mode workspace too."
+          echo "Add --live to check your app and Test Mode workspace too."
         fi
-        [ -n "$check$live" ] || echo 'This lesson has no automatic check. Compare your answer with the worked example.'
+        if [ "$(meta "$f" quiz)" = yes ]; then
+          if [ -t 0 ]; then
+            echo 'Quiz:'
+            node scripts/labs/quiz.mjs "$n" || ok=false
+          else
+            echo "Quiz: run sh scripts/lesson.sh $n check in your practice pane to answer it."
+            pending=true
+          fi
+        fi
+        [ -n "$check$live$(meta "$f" quiz)" ] || echo 'This lesson has no automatic check. Compare your answer with the worked example.'
         record "$n" check "$ok"
-        if [ "$ok" = true ]; then echo "Finished? Mark it: sh scripts/lesson.sh $n done"; else exit 1; fi ;;
+        if [ "$ok" != true ]; then exit 1
+        elif [ "$pending" = true ]; then echo 'Answer the quiz before marking the lesson done.'
+        else echo "Finished? Mark it: sh scripts/lesson.sh $n done"; fi ;;
       done) record "$n" done; echo "Lesson $n marked done. Next: sh scripts/lesson.sh $(number $((${n#0} + 1)))" ;;
       *) echo 'Use start, check or done.' >&2; exit 2 ;;
     esac ;;

@@ -1,0 +1,108 @@
+{
+  "type": "object",
+  "data": {
+    "id": "plan_PRO",
+    "organisation": "test_org_EXAMPLE",
+    "name": "Pro",
+    "isActive": true,
+    "archivedAt": null,
+    "productId": "prod_REPORTS",
+    "tierTagId": null,
+    "trialPeriodDays": null,
+    "isPerpetual": false,
+    "createdAt": "2026-12-14T22:58:55.812Z",
+    "updatedAt": "2026-12-14T22:58:55.812Z",
+    "tierTag": null,
+    "entitlements": {
+      "type": "list",
+      "data": [
+        {
+          "id": "ent_CSV_EXPORT",
+          "organisation": "test_org_EXAMPLE",
+          "name": "csv_export",
+          "createdAt": "2026-12-14T22:58:51.423Z",
+          "updatedAt": "2026-12-14T22:58:51.423Z"
+        }
+      ],
+      "hasMore": false,
+      "path": "/api/entitlements"
+    },
+    "lineItems": {
+      "type": "list",
+      "hasMore": false,
+      "path": "/api/line-items",
+      "data": [
+        {
+          "id": "li_CSV_EXPORT",
+          "organisation": "test_org_EXAMPLE",
+          "name": "CSV export",
+          "slug": "csv_export",
+          "stripeProductId": "prod_stripe_EXAMPLE",
+          "meterId": null,
+          "nickname": "",
+          "priceType": "flat_rate",
+          "intervalType": "recurring",
+          "billingScheme": "per_unit",
+          "tiersMode": null,
+          "minQuantity": 1,
+          "maxQuantity": 1,
+          "isUnlimited": false,
+          "isActive": true,
+          "archivedAt": null,
+          "unitLabel": null,
+          "planId": "plan_PRO",
+          "allowChangingQuantity": false,
+          "tokenId": null,
+          "tokenQuantity": null,
+          "tokenResetBehaviour": null,
+          "tokenExpiryDays": null,
+          "createdAt": "2026-12-14T22:58:55.840Z",
+          "updatedAt": "2026-12-14T22:58:55.840Z",
+          "meter": null,
+          "token": null,
+          "prices": {
+            "type": "list",
+            "data": [
+              {
+                "id": "price_MONTHLY",
+                "organisation": "test_org_EXAMPLE",
+                "stripePriceId": "price_stripe_EXAMPLE",
+                "interval": "month",
+                "intervalCount": 1,
+                "lineItemId": "li_CSV_EXPORT",
+                "archivedAt": null,
+                "createdAt": "2026-12-14T22:58:55.857Z",
+                "updatedAt": "2026-12-14T22:58:55.857Z",
+                "currencyOptions": {
+                  "type": "list",
+                  "hasMore": false,
+                  "path": "/api/currency-options",
+                  "data": [
+                    {
+                      "id": "co_GBP",
+                      "organisation": "test_org_EXAMPLE",
+                      "currency": "GBP",
+                      "unitAmount": 1000,
+                      "priceId": "price_MONTHLY",
+                      "isDefault": true,
+                      "createdAt": "2026-12-14T22:58:55.874Z",
+                      "updatedAt": "2026-12-14T22:58:55.874Z",
+                      "tiers": {
+                        "type": "list",
+                        "data": [],
+                        "hasMore": false,
+                        "path": "/api/tiers"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "hasMore": false,
+            "path": "/api/prices"
+          }
+        }
+      ]
+    }
+  }
+}

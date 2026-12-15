@@ -15,13 +15,13 @@ Run `sh scripts/lesson.sh NN` in the practice pane to start a lesson and check y
 | # | Lesson | You will be able to |
 | --- | --- | --- |
 | **Orientation** | | *No Salable key needed* |
-| 01 | Meet the app and the support ticket | Decide who should get the export, before writing any code |
-| 02 | The map of Salable | Choose the plugin, `curl` or the dashboard for a job |
-| 03 | Read the spec from a terminal | Find an operation and predict its errors |
+| 01 | [Meet the app and the support ticket](01-meet-the-app.md) | Decide who should get the export, before writing any code |
+| 02 | [The map of Salable](02-map-of-salable.md) | Choose the plugin, `curl` or the dashboard for a job |
+| 03 | [Read the spec from a terminal](03-read-the-spec.md) | Find an operation and predict its errors |
 | **Read a real workspace** | | |
-| 04 | First calls | Compare a `curl` response with the plugin's answer |
-| 05 | Anatomy of an offer | Find where £10 lives and why it reads 1000 |
-| 06 | Who has access | Tell an owner from a grantee, and a 404 from an outage |
+| 04 | [First calls](04-first-calls.md) | Compare a `curl` response with the plugin's answer |
+| 05 | [Anatomy of an offer](05-anatomy-of-an-offer.md) | Find where £10 lives and why it reads 1000 |
+| 06 | [Who has access](06-who-has-access.md) | Tell an owner from a grantee, and a 404 from an outage |
 | **Sell one thing** | | |
 | 07 | Design and create Pro | Propose, approve and verify a catalogue change |
 | 08 | Protect the download | Gate a feature on the server |

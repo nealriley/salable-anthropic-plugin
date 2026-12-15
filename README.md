@@ -81,6 +81,7 @@ Each lesson adds one idea, a way to check it and a Git tag. Start with the devel
 | `lesson-36` | [Rehearse an upgrade](docs/lessons/36-updates-and-versions.md) | Compare package versions and lesson tags |
 | `lesson-37` | [Prepare the local release candidate](docs/lessons/37-release-candidate.md) | Review the install path and remaining release gates |
 | `lesson-38` | [Return to the support ticket](docs/lessons/38-retrospective.md) | Reproduce the build and audit the evidence |
+| `lesson-39` | [Build a Codespaces environment](docs/lessons/39-codespaces.md) | Check Node and the non-root user |
 
 To read the first lesson from any later revision without changing your working tree, run these commands from the repository root.
 

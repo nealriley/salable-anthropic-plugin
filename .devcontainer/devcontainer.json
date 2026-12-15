@@ -1,0 +1,5 @@
+{
+  "name": "Salable for Claude Code",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "node"
+}

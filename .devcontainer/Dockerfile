@@ -1,6 +1,6 @@
 FROM mcr.microsoft.com/devcontainers/javascript-node:5-24-bookworm
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends curl git jq ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl git jq tmux ca-certificates && rm -rf /var/lib/apt/lists/*
 USER node
 # Codespaces are disposable: each build takes the newest release and a running workspace stays on it.
 ENV PATH="/home/node/.local/bin:${PATH}" DISABLE_AUTOUPDATER=1

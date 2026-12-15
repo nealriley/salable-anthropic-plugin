@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { readFileSync, mkdtempSync, mkdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -161,4 +161,64 @@ if (process.argv[2] === '-p') require('node:readline').createInterface({input: p
   })
   assert.equal(result.status,2)
   assert.equal(spawnSync(process.execPath,['scripts/discover.mjs'],{env:{PATH:process.env.PATH}}).status,1)
+})
+
+test('the image includes tmux for sessions that outlive a dropped connection', () => {
+  assert.match(readFileSync('.devcontainer/Dockerfile','utf8'), /apt-get install[^\n]*\btmux\b/)
+  const conf = readFileSync('scripts/tmux.conf','utf8')
+  assert.match(conf, /escape-time 10/, 'Esc must reach Claude without a delay')
+  assert.match(conf, /mouse on/, 'the wheel should scroll history rather than send arrow keys')
+  const task = JSON.parse(readFileSync('.vscode/tasks.json')).tasks[0]
+  assert.match(task.args[1], /has-session -t salable/, 'reopening the editor should reattach a running session')
+})
+
+// Runs setup.sh on a pseudo-terminal with stand-ins for Claude Code and tmux.
+function fakeLauncher(t) {
+  const dir = mkdtempSync(join(tmpdir(),'salable-launch-'))
+  t.after(() => rmSync(dir,{recursive:true,force:true}))
+  const bin = join(dir,'bin'), HOME = join(dir,'home'), log = join(dir,'log')
+  mkdirSync(bin); mkdirSync(HOME)
+  writeFileSync(join(bin,'claude'), `#!/usr/bin/env node
+const args = process.argv.slice(2), cwd = process.cwd()
+if (args[0] === '--version') console.log('0.0.0 (Claude Code)')
+else if (args.join(' ') === 'plugin marketplace list --json') console.log(JSON.stringify([{name:'salable-lessons',path:cwd}]))
+else if (args.join(' ') === 'plugin list --json') console.log(JSON.stringify([{id:'salable@salable-lessons',enabled:true,readFromFolder:cwd+'/plugins/salable'}]))
+else if (args[0] !== 'auth') require('node:fs').appendFileSync(${JSON.stringify(log)}, 'claude '+args.join(' ')+'\\n')
+`, {mode:0o755})
+  writeFileSync(join(bin,'tmux'), `#!/bin/sh
+echo "tmux $*" >> "${log}"
+case "$*" in *has-session*) [ -n "\${FAKE_TMUX_RUNNING:-}" ] ;; esac
+`, {mode:0o755})
+  const history = join(HOME,'.claude-salable-lessons','projects',realpathSync('.').replace(/[^A-Za-z0-9]/g,'-'))
+  const run = (env, answers='') => {
+    rmSync(log,{force:true})
+    const result = spawnSync('script',['-qec','sh scripts/setup.sh','/dev/null'],{
+      encoding:'utf8', input:answers, timeout:20000,
+      env:{HOME, PATH:bin+':'+process.env.PATH, TERM:'xterm', ...env}
+    })
+    let calls = []
+    try { calls = readFileSync(log,'utf8').split('\n').filter(Boolean) } catch {}
+    return { status: result.status, calls, output: result.stdout }
+  }
+  return { run, saveConversation: () => { mkdirSync(history,{recursive:true}); writeFileSync(join(history,'earlier.jsonl'),'{}\n') } }
+}
+
+test('setup starts Claude in tmux, reattaches and offers to continue the last conversation', t => {
+  if (spawnSync('script',['--version']).error) return t.skip('script(1) is not installed')
+  const { run, saveConversation } = fakeLauncher(t)
+  let r = run({})
+  assert.equal(r.calls.length,2,r.output)
+  assert.match(r.calls[0],/^tmux -L salable has-session -t salable/)
+  assert.match(r.calls[1],/^tmux -L salable -f \S+scripts\/tmux\.conf new-session -s salable .*sh scripts\/setup\.sh/)
+  r = run({FAKE_TMUX_RUNNING:'1'})
+  assert.equal(r.calls[1],'tmux -L salable attach-session -t salable')
+  assert.match(r.output,/Reattaching/)
+  r = run({SALABLE_NO_TMUX:'1'}, '\n')
+  assert.deepEqual(r.calls,['claude '],r.output)
+  assert.doesNotMatch(r.output,/Continue your last conversation/)
+  saveConversation()
+  const inside = {TMUX:'/tmp/fake,1,0'}
+  assert.deepEqual(run(inside,'\n\n').calls,['claude --continue'])
+  assert.deepEqual(run(inside,'\nn\n').calls,['claude '])
+  assert.deepEqual(run(inside,'\nl\n').calls,['claude --resume'])
 })

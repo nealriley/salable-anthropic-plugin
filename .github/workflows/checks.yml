@@ -34,6 +34,6 @@ jobs:
       - name: Check the user, tools and a repeat install
         run: >-
           npx --yes @devcontainers/cli@0 exec --workspace-folder .
-          sh -c 'set -e; test "$(whoami)" = node; node --version; claude --version; gh --version; jq --version;
+          sh -c 'set -e; test "$(whoami)" = node; node --version; claude --version; gh --version; jq --version; tmux -V;
           test "$(sh scripts/install-workspace.sh)" = "Local Salable plugin ready.";
           code=0; SALABLE_API_KEY=sk_test_ci_dummy node scripts/discover.mjs || code=$?; test "$code" -eq 2'

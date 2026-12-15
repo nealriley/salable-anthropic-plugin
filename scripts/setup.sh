@@ -52,8 +52,9 @@ if ls "$history"/*.jsonl >/dev/null 2>&1; then
   esac
 fi
 if [ $# -eq 0 ]; then
-  echo 'For a guided lesson, ask Claude to teach you Salable using CLAUDE.md.'
-  echo 'Try /salable:pricing to design a £10 monthly CSV export plan.'
+  echo 'Try /salable:catalogue to review your Test Mode products, or /salable:pricing to design a plan.'
 fi
 mkdir -p "$CLAUDE_CONFIG_DIR" && touch "$CLAUDE_CONFIG_DIR/started"
+# Inside tmux, open the Salable terminal beside Claude. SALABLE_NO_TERMINAL=1 skips it.
+if [ -n "${TMUX:-}" ] && [ "${SALABLE_NO_TERMINAL:-}" != 1 ]; then sh scripts/terminal.sh open || true; fi
 exec claude "$@"

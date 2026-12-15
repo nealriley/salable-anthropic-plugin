@@ -37,13 +37,14 @@ test('Skill names, references and permission boundaries survive packaging', () =
   for(const file of readdirSync(root+'/references')) assert.ok(used.has('references/'+file),file)
 })
 
-test('local Markdown links resolve and the lesson index has no gaps', () => {
+test('local Markdown links and images resolve', () => {
   const files = ['README.md']
-  for(const dir of ['docs','examples','plugins','evals']) {
+  for(const dir of ['docs','plugins','evals']) {
     for(const rel of readdirSync(dir,{recursive:true})) {
       if (rel.endsWith('.md') && !rel.startsWith('results/')) files.push(join(dir,rel))
     }
   }
+  files.push('CONTRIBUTING.md','CHANGELOG.md')
   for(const file of files) {
     for(const [,url] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
       if (url.startsWith('https://') || url.startsWith('#')) continue
@@ -51,9 +52,8 @@ test('local Markdown links resolve and the lesson index has no gaps', () => {
       assert.ok(dest.startsWith(process.cwd()+sep) && statSync(dest).isFile(),file+' -> '+url)
     }
   }
-  for(const [i,name] of readdirSync('docs/lessons').sort().entries()) {
-    assert.equal(Number(name.slice(0,2)),i+1)
-    assert.ok(read('README.md').includes('(docs/lessons/'+name+')'))
+  for(const [,src] of read('README.md').matchAll(/<img[^>]* src="([^"]+)"/g)) {
+    if (!src.startsWith('https://')) assert.ok(statSync(src).isFile(),'README image '+src)
   }
 })
 

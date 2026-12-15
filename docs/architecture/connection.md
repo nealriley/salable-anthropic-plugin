@@ -1,6 +1,6 @@
 # Connecting the local plugin
 
-For design-only lessons without a server, use the `lesson-16` checkpoint. The current package registers one remote HTTP server. When enabled, Claude Code can send the configured bearer credential to Salable. Inspect [the transport](../../plugins/salable/.mcp.json) before loading it.
+The package registers one remote HTTP server. When enabled, Claude Code can send the configured bearer credential to Salable. Inspect [the transport](../../plugins/salable/.mcp.json) before loading it.
 
 1. Use an isolated Claude Code profile and a disposable app outside this repository. Sign in to Claude Code separately. Review the plugin list, project, user and managed MCP configuration. Stop if another Salable connection or conflicting permission rule is present.
 2. In the intended Salable Test Mode organisation, have the operator identify the workspace and a non-sensitive catalogue record if one exists. Supply only the Test Mode secret as `SALABLE_API_KEY` via a private launch environment. Keep it out of the repo, chat, shell history, debug output and client bundle.

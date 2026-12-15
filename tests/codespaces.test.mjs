@@ -59,3 +59,11 @@ if (process.argv[2] === '-p') {
   const profile = readFileSync(join(dir,'finished'),'utf8').trim()
   assert.throws(() => readFileSync(join(profile,'final-write')), {code:'ENOENT'})
 })
+
+test('each Codespaces build and CI run take the latest Claude Code release', () => {
+  const docker = readFileSync('.devcontainer/Dockerfile','utf8')
+  assert.match(docker, /ARG CLAUDE_CHANNEL=latest/)
+  assert.match(docker, /DISABLE_AUTOUPDATER=1/)
+  assert.doesNotMatch(docker, /\d+\.\d+\.\d+/)
+  assert.match(readFileSync('.github/workflows/checks.yml','utf8'), /claude-code@latest/)
+})

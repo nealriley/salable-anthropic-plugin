@@ -32,11 +32,11 @@ What should Claude ask before it starts writing code? We'll build a plugin aroun
 | `/salable:tokens` | How do two simultaneous jobs compete for the last credit? |
 | `/salable:webhooks` | How should my app recognise a repeated delivery? |
 
-These are the names registered in Claude Code 2.1.339. Check the menu for your installation. Use only the intended Test Mode workspace for connected requests. The hosted server exposes real mutations. Never grant blanket permissions.
+These are the names registered in Claude Code 2.1.339. Codespaces and CI now build with the latest release, so check the menu for your installation. Use only the intended Test Mode workspace for connected requests. The hosted server exposes real mutations. Never grant blanket permissions.
 
 ## Try the local package
 
-With Git, Node.js 22.16+ and Claude Code (tested on 2.1.339), run `sh scripts/install-check.sh` from the repository root. This uses a disposable profile. The current package includes a hosted MCP connection. Review [the connection guide](docs/architecture/connection.md) before installing. Use the lesson-16 tag for offline design without a server. In an isolated profile run the following in the shell.
+With Git, Node.js 22.16+ and a current Claude Code release, run `sh scripts/install-check.sh` from the repository root. This uses a disposable profile. The current package includes a hosted MCP connection. Review [the connection guide](docs/architecture/connection.md) before installing. Use the lesson-16 tag for offline design without a server. In an isolated profile run the following in the shell.
 
 ```sh
 claude plugin marketplace add "$PWD"

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Codespaces and CI install the latest Claude Code release at build time instead of pinning 2.1.339. Background updates stay off inside a running workspace.
+
 ## 0.2.0-rc.1 · 14 December 2026
 
 Local candidate for review. No package has been published from this repository.

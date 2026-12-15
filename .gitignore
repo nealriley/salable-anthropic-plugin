@@ -10,3 +10,6 @@ evals/results/
 *.log
 .DS_Store
 
+
+# Local app data, wherever it is created
+.data/

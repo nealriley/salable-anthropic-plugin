@@ -35,7 +35,7 @@ esac
 unset secret
 if [ -n "${SALABLE_API_KEY:-}" ]; then
   echo 'Checking the packaged MCP connection in a disposable profile...'
-  node scripts/discover.mjs || { echo 'Check your key and network. Retry with sh scripts/setup.sh'; exit 1; }
+  node scripts/discover.mjs || { echo 'Discovery did not finish. See the preceding error. Retry with sh scripts/setup.sh'; exit 1; }
   echo 'Use /mcp to confirm plugin:salable:salable and /salable:catalogue for a read-only review.'
 fi
 echo 'Try /salable:pricing to design a £10 monthly CSV export plan.'

@@ -17,7 +17,7 @@ const env = {
   DISABLE_AUTOUPDATER: '1', CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', SALABLE_API_KEY: key
 }
 let child
-let timer
+let timer, closed
 try {
   mkdirSync(cwd)
   mkdirSync(env.CLAUDE_CONFIG_DIR)
@@ -32,7 +32,9 @@ try {
   console.log(installed[0].id, installed[0].version)
   child = spawn('claude', ['-p','--verbose','--input-format','stream-json','--output-format','stream-json',
     '--no-session-persistence','--permission-mode','default'], { cwd, env, stdio: ['pipe','pipe','ignore'] })
-  timer = setTimeout(() => child.kill(), 25000)
+  closed = new Promise(resolve => child.once('close', resolve))
+  child.stdin.on('error', () => child.kill())
+  timer = setTimeout(() => child.kill('SIGKILL'), 25000)
   const lines = createInterface({ input: child.stdout })
   const ask = subtype => child.stdin.write(JSON.stringify({
     type: 'control_request', request_id: subtype, request: { subtype }
@@ -59,7 +61,6 @@ try {
         console.log(server.name, names.length, 'tools')
         console.log(names.join(' '))
         connected = true
-        child.stdin.end()
         break
       }
       if (server && server.status !== 'pending') throw Error('Server unavailable')
@@ -73,6 +74,19 @@ try {
   process.exitCode = 1
 } finally {
   clearTimeout(timer)
-  if (child && child.exitCode === null) child.kill()
-  rmSync(dir, { recursive: true, force: true })
+  if (closed) {
+    // Let Claude flush its profile after stdin closes before removing it.
+    child.stdin.end()
+    child.stdout.resume()
+    const terminate = setTimeout(() => child.kill(), 3000)
+    const force = setTimeout(() => child.kill('SIGKILL'), 5000)
+    await closed
+    clearTimeout(terminate)
+    clearTimeout(force)
+  }
+  try {
+    rmSync(dir, { recursive: true, force: true, maxRetries: 6, retryDelay: 150 })
+  } catch {
+    console.warn('Could not remove the temporary discovery profile. Check local storage.')
+  }
 }

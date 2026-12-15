@@ -12,7 +12,11 @@ i=1
 while [ "$i" -le "${1:-43}" ]; do
   tag=$(printf 'lesson-%02d' "$i")
   revision=$(git rev-parse "$tag^{commit}")
-  if [ "$i" -gt 1 ]; then
+  if [ "$i" -eq 39 ]; then
+    # Four follow-up commits verified the paid journey before Codespaces.
+    git merge-base --is-ancestor "$previous" "$revision"
+    test "$(git rev-parse "$revision^")" = "$(git rev-parse '9b29632^{commit}')"
+  elif [ "$i" -gt 1 ]; then
     test "$(git rev-parse "$revision^")" = "$previous"
   fi
   previous=$revision

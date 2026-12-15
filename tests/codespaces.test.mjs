@@ -30,3 +30,32 @@ test('a second install reuses the profile and a separate server stops setup', t 
   writeFileSync(join(HOME,'.claude.json'),JSON.stringify({mcpServers:{salable:{}}}))
   assert.match(run().stderr,/separately configured/)
 })
+
+test('discovery lets the CLI finish writing before deleting its profile', t => {
+  const dir = mkdtempSync(join(tmpdir(),'salable-shutdown-'))
+  t.after(() => rmSync(dir,{recursive:true,force:true}))
+  writeFileSync(join(dir,'claude'), `#!/usr/bin/env node
+const fs = require('node:fs')
+if (process.argv[2] === 'plugin') console.log('[{"id":"salable@salable-lessons","enabled":true}]')
+if (process.argv[2] === '-p') {
+  const lines = require('node:readline').createInterface({input: process.stdin})
+  lines.on('line', line => {
+    const request_id = JSON.parse(line).request_id
+    const response = request_id === 'initialize'
+      ? { commands: [{name:'salable:pricing'}] }
+      : { mcpServers: [{name:'plugin:salable:salable',status:'connected',tools:[{name:'products_list'}]}] }
+    console.log(JSON.stringify({type:'control_response', response:{request_id, response}}))
+  })
+  lines.on('close', () => setTimeout(() => {
+    fs.writeFileSync(process.env.HOME+'/final-write','')
+    fs.writeFileSync(__dirname+'/finished',process.env.HOME)
+  },100))
+}
+`, {mode:0o755})
+  const result = spawnSync(process.execPath,['scripts/discover.mjs'],{
+    env:{PATH:dir+':'+process.env.PATH,SALABLE_API_KEY:'sk_test_fake'},timeout:10000
+  })
+  assert.equal(result.status,0,result.stdout.toString()+result.stderr.toString())
+  const profile = readFileSync(join(dir,'finished'),'utf8').trim()
+  assert.throws(() => readFileSync(join(profile,'final-write')), {code:'ENOENT'})
+})
